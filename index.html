@@ -92,6 +92,14 @@
             border: 3px solid #8c6239;
             box-shadow: 0 22px 45px -10px rgba(67, 36, 15, 0.45), inset 0 0 24px rgba(217, 167, 106, 0.28);
         }
+        /* Hide scrollbars cleanly on mobile horizontal nav */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased">
@@ -229,7 +237,7 @@
         </svg>
 
         <!-- YASMIN CARTOON CHARACTER STANDING IN HER ROOM (Long Dark Hair & Mustard Sweater) -->
-        <div id="room-yasmin-wrapper" class="fixed right-2 sm:right-6 md:right-12 lg:right-20 bottom-16 sm:bottom-14 w-[210px] sm:w-[260px] md:w-[295px] pointer-events-none flex items-end justify-center z-10">
+        <div id="room-yasmin-wrapper" class="fixed right-1 sm:right-6 md:right-12 lg:right-20 top-20 sm:top-auto sm:bottom-14 w-[112px] sm:w-[260px] md:w-[295px] pointer-events-none flex items-end justify-center z-10">
             <svg class="yasmin-character-bob w-full h-auto drop-shadow-2xl" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
@@ -312,11 +320,11 @@
         </div>
 
         <!-- DECORATIVE PARCHMENT SCROLL ON THE LEFT (Holds About, Education & Skills!) -->
-        <div class="fixed left-4 right-4 sm:left-8 md:left-14 sm:right-auto top-24 bottom-24 sm:w-[410px] md:w-[450px] flex flex-col justify-center pointer-events-auto">
-            <div class="parchment-scroll rounded-3xl p-5 sm:p-7 relative max-h-full flex flex-col justify-between">
+        <div class="fixed left-3 right-3 sm:left-8 md:left-14 sm:right-auto top-[185px] sm:top-24 bottom-[106px] sm:bottom-24 sm:w-[410px] md:w-[450px] flex flex-col justify-center pointer-events-auto z-10">
+            <div class="parchment-scroll rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 relative max-h-full flex flex-col justify-between">
                 <!-- Decorative Top & Bottom Scroll Rollers -->
-                <div class="flex items-center justify-between border-b-2 border-amber-800/25 pb-2.5 mb-3">
-                    <div class="flex items-center gap-1.5 text-amber-600 text-xs">
+                <div class="flex items-center justify-between border-b-2 border-amber-800/25 pb-2 mb-2.5 sm:pb-2.5 sm:mb-3">
+                    <div class="flex items-center gap-1.5 text-amber-600 text-[11px] sm:text-xs">
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-solid fa-leaf text-emerald-600"></i>
                         <span id="scroll-step-tag" class="font-heading font-extrabold uppercase tracking-wider text-amber-900 ml-1">Step 1 of 3 • Welcome</span>
@@ -325,11 +333,11 @@
                 </div>
 
                 <!-- Dynamic Scroll Content (About Me -> Education -> Skills) -->
-                <div id="scroll-card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3.5 my-auto">
+                <div id="scroll-card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3 sm:space-y-3.5 my-auto">
                     <!-- Populated dynamically by renderStationUI() -->
                 </div>
 
-                <div class="border-t-2 border-amber-800/20 pt-2.5 mt-3 flex items-center justify-between text-[11px] font-bold text-amber-900/75">
+                <div class="border-t-2 border-amber-800/20 pt-2 mt-2.5 sm:pt-2.5 sm:mt-3 flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-amber-900/75">
                     <span><i class="fa-solid fa-house-chimney text-amber-700 mr-1"></i> Yasmin's Cozy Room</span>
                     <span id="scroll-next-hint" class="text-sky-700">Click Next below →</span>
                 </div>
@@ -338,25 +346,33 @@
     </div>
 
     <!-- Top Navigation & Brand Header -->
-    <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-bold shadow-sm">
-                <i class="fa-solid fa-bullhorn"></i>
+    <header class="fixed top-0 left-0 right-0 z-20 p-2.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pointer-events-none">
+        <div class="flex items-center justify-between gap-2 w-full sm:w-auto pointer-events-auto">
+            <div class="glass-panel rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+                    <i class="fa-solid fa-bullhorn text-xs sm:text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight truncate">Yasmin • Digital Marketing</h1>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Interactive 3D Portfolio Journey</p>
+                </div>
             </div>
-            <div>
-                <h1 class="font-heading font-bold text-sm sm:text-base text-slate-900 leading-tight">Yasmin • Digital Marketing</h1>
-                <p class="text-[11px] text-slate-500 hidden sm:block">Interactive 3D Portfolio Journey</p>
-            </div>
+
+            <!-- Mobile Full Portfolio Button (Visible on Phone Top-Right) -->
+            <button onclick="togglePortfolioMode()" class="sm:hidden bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 text-white rounded-2xl px-3 py-2 text-[11px] font-extrabold shadow-lg flex items-center gap-1.5 transition shrink-0 border-2 border-white">
+                <i class="view-mode-icon-sync fa-solid fa-layer-group"></i>
+                <span class="view-mode-label-sync">Full Portfolio</span>
+            </button>
         </div>
 
-        <!-- Station Quick Pills & View Mode Switcher -->
-        <div class="flex items-center gap-2 max-w-full pointer-events-auto">
-            <nav id="station-nav" class="glass-panel rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto max-w-[52vw] sm:max-w-none">
+        <!-- Station Quick Pills & Desktop View Mode Switcher -->
+        <div class="flex items-center gap-2 w-full sm:w-auto max-w-full pointer-events-auto">
+            <nav id="station-nav" class="glass-panel rounded-2xl p-1 sm:p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto">
                 <!-- Populated dynamically via JS -->
             </nav>
 
-            <!-- Prominent Toggle Between 3D Interactive Story & Full Classic Portfolio -->
-            <button id="view-mode-btn" onclick="togglePortfolioMode()" class="bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-600 hover:to-pink-700 text-white rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 transition shrink-0 border-2 border-white">
+            <!-- Prominent Toggle Between 3D Interactive Story & Full Classic Portfolio (Desktop) -->
+            <button id="view-mode-btn" onclick="togglePortfolioMode()" class="hidden sm:flex bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-600 hover:to-pink-700 text-white rounded-2xl px-4 py-2.5 text-sm font-extrabold shadow-lg items-center gap-2 transition shrink-0 border-2 border-white">
                 <i id="view-mode-icon" class="fa-solid fa-layer-group"></i>
                 <span id="view-mode-label">Full Portfolio</span>
             </button>
@@ -364,15 +380,7 @@
     </header>
 
     <!-- FULL CLASSIC PORTFOLIO OVERLAY VIEW (Optional Mode for Direct Reading of All Sections & Projects) -->
-    <main id="full-portfolio-view" class="fixed inset-0 z-30 hidden overflow-y-auto bg-gradient-to-br from-amber-50 via-rose-50/60 to-sky-50 pt-24 pb-16 px-4 sm:px-8">
-        <div class="max-w-5xl mx-auto space-y-8">
-            <!-- Top Return Banner -->
-            <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border border-amber-200">
-                <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
-                        <i class="fa-solid fa-book-open"></i>
-                    </span>
-                    <div>
+    <main id="full-portfolio-view" class="fixed inset-0 z-30 hidden overflow-y-auto bg-gradient-to-br from-amber-50 via-rose-50/60 to-sky-50 pt-24 sm:pt-24 pb-16 px-3.5 sm:px-8">
                         <h2 class="font-heading font-extrabold text-sm sm:text-base text-slate-900">Full Portfolio Overview</h2>
                         <p class="text-xs text-slate-500">All sections, work experience, and projects on one clean page</p>
                     </div>
@@ -390,54 +398,54 @@
 
     <!-- Live 3D Speech Bubble Above Yasmin -->
     <div id="yasmin-speech-bubble" class="fixed z-20 pointer-events-none transition-all duration-300 ease-out transform -translate-x-1/2 -translate-y-full" style="left: 50%; top: 38%;">
-        <div class="animate-float bg-white/95 backdrop-blur-md border-2 border-sky-300 text-slate-800 px-3.5 py-2 rounded-2xl shadow-lg max-w-[240px] text-center">
-            <div class="flex items-center justify-center gap-1.5 mb-0.5">
-                <span id="speech-emoji" class="text-sm">👋</span>
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">Yasmin</span>
+        <div class="animate-float bg-white/95 backdrop-blur-md border-2 border-sky-300 text-slate-800 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-lg max-w-[185px] sm:max-w-[240px] text-center">
+            <div class="flex items-center justify-center gap-1 sm:gap-1.5 mb-0.5">
+                <span id="speech-emoji" class="text-xs sm:text-sm">👋</span>
+                <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-sky-600">Yasmin</span>
             </div>
-            <p id="speech-text" class="text-xs font-semibold text-slate-700 leading-snug">
+            <p id="speech-text" class="text-[11px] sm:text-xs font-semibold text-slate-700 leading-snug">
                 Good morning! I'm Yasmin, welcome to my home!
             </p>
         </div>
         <!-- Speech Bubble Triangle Pointer -->
-        <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-sky-300 transform rotate-45 mx-auto -mt-1.5"></div>
+        <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-white border-r-2 border-b-2 border-sky-300 transform rotate-45 mx-auto -mt-1.5"></div>
     </div>
 
     <!-- Main Story & Portfolio Card (Used when Outside in the 3D Town for Clients 1-3 & Final Stop) -->
-    <aside id="info-card" class="fixed z-20 bottom-20 left-3 right-3 sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-5 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden">
+    <aside id="info-card" class="fixed z-20 bottom-[96px] left-3 right-3 max-h-[46vh] sm:max-h-none sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden">
         <!-- Card Content Container -->
-        <div id="card-content" class="overflow-y-auto custom-scroll pr-1 space-y-4">
+        <div id="card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3 sm:space-y-4">
             <!-- Dynamically injected station content -->
         </div>
 
         <!-- Card Footer Hint -->
-        <div class="pt-3 mt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+        <div class="pt-2.5 mt-2.5 sm:pt-3 sm:mt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] sm:text-xs text-slate-500">
             <span id="station-counter" class="font-semibold text-sky-700">Step 1 of 7</span>
-            <span class="flex items-center gap-1"><i class="fa-solid fa-computer-mouse text-sky-500"></i> Drag to look around</span>
+            <span class="flex items-center gap-1"><i class="fa-solid fa-hand-pointer sm:fa-computer-mouse text-sky-500"></i> <span class="sm:hidden">Swipe to look around</span><span class="hidden sm:inline">Drag to look around</span></span>
         </div>
     </aside>
 
     <!-- Bottom Interactive Controls with Visual Arrow Cue -->
-    <footer class="fixed bottom-3 sm:bottom-5 left-0 right-0 z-20 px-4 flex flex-col items-center pointer-events-none">
+    <footer class="fixed bottom-2.5 sm:bottom-5 left-0 right-0 z-20 px-3 sm:px-4 flex flex-col items-center pointer-events-none">
         <!-- Helpful Arrow Prompt pointing to Next Button -->
-        <div id="arrow-cue" class="mb-2 bg-slate-900/90 text-white text-xs font-medium px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 pointer-events-auto transition-opacity duration-300">
-            <span id="arrow-cue-text">Click Next to see my Education</span>
-            <i class="fa-solid fa-arrow-down text-sky-400 animate-bounce"></i>
+        <div id="arrow-cue" class="mb-1.5 sm:mb-2 bg-slate-900/90 text-white text-[11px] sm:text-xs font-medium px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-lg flex items-center gap-1.5 sm:gap-2 pointer-events-auto transition-opacity duration-300 max-w-[92vw] truncate">
+            <span id="arrow-cue-text" class="truncate">Click Next to see my Education</span>
+            <i class="fa-solid fa-arrow-down text-sky-400 animate-bounce shrink-0"></i>
         </div>
 
         <!-- Drive / Ride Controls Bar -->
-        <div class="glass-panel rounded-2xl p-2 flex items-center gap-3 pointer-events-auto shadow-xl">
-            <button id="btn-prev" onclick="prevStation()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+        <div class="glass-panel rounded-2xl p-1.5 sm:p-2 flex items-center justify-between sm:justify-center gap-2 sm:gap-3 pointer-events-auto shadow-xl w-full sm:w-auto max-w-md sm:max-w-none">
+            <button id="btn-prev" onclick="prevStation()" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
                 <i class="fa-solid fa-chevron-left"></i>
                 <span>Back</span>
             </button>
 
             <!-- Station Progress Dots -->
-            <div class="flex items-center gap-2 px-2" id="progress-dots">
+            <div class="flex items-center gap-1.5 sm:gap-2 px-1" id="progress-dots">
                 <!-- Dots populated by JS -->
             </div>
 
-            <button id="btn-next" onclick="nextStation()" class="pulse-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-sm transition flex items-center gap-2 shadow-md">
+            <button id="btn-next" onclick="nextStation()" class="pulse-btn px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 sm:gap-2 shadow-md shrink-0">
                 <span id="btn-next-text">Next: Education</span>
                 <i id="btn-next-icon" class="fa-solid fa-graduation-cap"></i>
                 <i class="fa-solid fa-arrow-right animate-bounce-x"></i>
@@ -534,6 +542,8 @@
             const fullView = document.getElementById('full-portfolio-view');
             const btnLabel = document.getElementById('view-mode-label');
             const btnIcon = document.getElementById('view-mode-icon');
+            const mobileLabels = document.querySelectorAll('.view-mode-label-sync');
+            const mobileIcons = document.querySelectorAll('.view-mode-icon-sync');
             const speechBubble = document.getElementById('yasmin-speech-bubble');
 
             if (isFullPortfolioMode) {
@@ -542,10 +552,14 @@
                 speechBubble.style.display = 'none';
                 btnLabel.textContent = '3D Story Mode';
                 btnIcon.className = 'fa-solid fa-bicycle text-amber-200';
+                mobileLabels.forEach(el => el.textContent = '3D Story');
+                mobileIcons.forEach(el => el.className = 'view-mode-icon-sync fa-solid fa-bicycle text-amber-200');
             } else {
                 fullView.classList.add('hidden');
                 btnLabel.textContent = 'Full Portfolio';
                 btnIcon.className = 'fa-solid fa-layer-group text-amber-200';
+                mobileLabels.forEach(el => el.textContent = 'Full Portfolio');
+                mobileIcons.forEach(el => el.className = 'view-mode-icon-sync fa-solid fa-layer-group text-amber-200');
                 renderStationUI();
             }
         }
@@ -2033,7 +2047,7 @@ Vodafone Cash: 01008362551
                 cozyRoom.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
                 infoCard.classList.add('hidden');
                 infoCard.classList.remove('flex');
-                infoCard.className = "fixed z-20 bottom-20 left-3 right-3 sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-5 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden";
+                infoCard.className = "fixed z-20 bottom-[96px] left-3 right-3 max-h-[46vh] sm:max-h-none sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden";
 
                 document.getElementById('scroll-step-tag').textContent = st.badge;
                 document.getElementById('scroll-next-hint').textContent =
@@ -2042,17 +2056,17 @@ Vodafone Cash: 01008362551
                 if (st.homeStep === 'about') {
                     const activePhoto = userCustomPhoto || st.photoUrl;
                     scrollContent.innerHTML = `
-                        <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4">
                             <div class="relative shrink-0">
-                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-28 h-28 rounded-2xl object-cover object-top border-2 border-amber-700/40 shadow-md bg-[#eadbc8]">
+                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-amber-700/40 shadow-md bg-[#eadbc8]">
                             </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
-                                <h2 class="font-heading font-extrabold text-lg sm:text-xl text-amber-950 mt-1 leading-snug">${st.title}</h2>
-                                <p class="text-xs font-medium text-amber-800/80">${st.subtitle}</p>
+                            <div class="min-w-0">
+                                <span class="inline-block px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
+                                <h2 class="font-heading font-extrabold text-base sm:text-xl text-amber-950 mt-1 leading-snug">${st.title}</h2>
+                                <p class="text-[11px] sm:text-xs font-medium text-amber-800/80">${st.subtitle}</p>
                             </div>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/75 p-3.5 rounded-2xl border border-amber-800/15">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/75 p-3 sm:p-3.5 rounded-2xl border border-amber-800/15">
                             ${st.bio}
                         </p>
                         <div class="grid grid-cols-3 gap-2 text-center">
@@ -2133,7 +2147,7 @@ Vodafone Cash: 01008362551
 
                 if (st.isFinal) {
                     // Expand Final Contact Card to Fill Center Screen Cleanly
-                    infoCard.className = "fixed z-20 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-24 bottom-24 w-auto sm:w-[92vw] max-w-3xl glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden border-2 border-rose-200/80 shadow-2xl";
+                    infoCard.className = "fixed z-20 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-24 bottom-[96px] sm:bottom-24 w-auto sm:w-[92vw] max-w-3xl glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden border-2 border-rose-200/80 shadow-2xl";
                     cardContent.innerHTML = `
                         <div class="text-center space-y-2 max-w-2xl mx-auto">
                             <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold ${st.badgeColor}">${st.badge}</span>
@@ -2301,8 +2315,8 @@ Vodafone Cash: 01008362551
                     const t = roomSpotProgress * 2;
                     indoorPos.lerpVectors(yasminHomePos, yasminDeskPos, t);
                 } else {
-                    const t = (roomSpotProgress - 0.5) * 2;
-                    indoorPos.lerpVectors(yasminDeskPos, yasminBoardPos, t);
+                    infoCard.className = "fixed z-20 bottom-[96px] left-3 right-3 max-h-[46vh] sm:max-h-none sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden";
+                    // Rich Project Showcase Card with Uploaded Project Screenshots (Hushen, Alashanek Ya Balady, Amatory)
                 }
 
                 const roadPos = new THREE.Vector3(roadX, 0, roadZ);
@@ -2338,6 +2352,7 @@ Vodafone Cash: 01008362551
         function updateCameraPosition() {
             const t = houseExitProgress;
             const bikeAngle = currentStationIndex <= 2 ? HOME_ANGLE : currentBikeAngle;
+            const isMobile = window.innerWidth < 640;
 
             // Point midway between Yasmin on the road and the storefront beside her so BOTH are clearly visible!
             const focusRadius = ROAD_RADIUS + 1.8;
@@ -2349,16 +2364,16 @@ Vodafone Cash: 01008362551
             const tangentBackX = Math.sin(bikeAngle);
             const tangentBackZ = -Math.cos(bikeAngle);
 
-            // Offset slightly on desktop so the left info card never blocks Yasmin or the shop!
-            const sideShift = window.innerWidth >= 640 ? 2.1 : 0;
+            // Offset on desktop for left card, and frame Yasmin & shop in upper half on mobile!
+            const sideShift = !isMobile ? 2.1 : 0;
             const targetX = focusX + tangentBackX * sideShift;
-            const targetY = 1.65;
+            const targetY = isMobile ? 0.65 : 1.65;
             const targetZ = focusZ + tangentBackZ * sideShift;
 
             // Camera orbits smoothly behind & slightly inside the road looking toward Yasmin + Storefront
-            const zoomFactor = camDistance / 24;
+            const zoomFactor = (camDistance / 24) * (isMobile ? 1.22 : 1.0);
             const camX = targetX - radialOutX * (10.5 * zoomFactor) + tangentBackX * (8.5 * zoomFactor) + Math.sin(camOrbitYaw) * 5;
-            const camY = 5.4 + camOrbitPitch * 7.5;
+            const camY = (isMobile ? 6.2 : 5.4) + camOrbitPitch * 7.5;
             const camZ = targetZ - radialOutZ * (10.5 * zoomFactor) + tangentBackZ * (8.5 * zoomFactor) + Math.cos(camOrbitYaw) * 5;
 
             camera.position.set(camX, camY, camZ);
@@ -2377,12 +2392,12 @@ Vodafone Cash: 01008362551
                 return;
             }
 
-            // When inside the Cozy Illustrated Bedroom (Steps 0, 1, 2), place bubble high above Yasmin's head so her face is 100% clear!
+            // When inside the Cozy Illustrated Bedroom (Steps 0, 1, 2), place bubble cleanly next to Yasmin without blocking the scroll card!
             if (currentStationIndex <= 2) {
                 bubble.style.display = 'block';
                 const isMobile = window.innerWidth < 640;
-                bubble.style.left = isMobile ? '72%' : '76%';
-                bubble.style.top = isMobile ? '22%' : '18%';
+                bubble.style.left = isMobile ? '36%' : '76%';
+                bubble.style.top = isMobile ? '176px' : '18%';
                 return;
             }
 
@@ -2396,9 +2411,12 @@ Vodafone Cash: 01008362551
             const y = (-worldPos.y * 0.5 + 0.5) * window.innerHeight;
 
             if (worldPos.z < 1) {
+                const isMobile = window.innerWidth < 640;
+                const marginX = isMobile ? 105 : 130;
+                const maxBottom = isMobile ? window.innerHeight * 0.45 : window.innerHeight - 170;
                 bubble.style.display = 'block';
-                bubble.style.left = `${Math.max(130, Math.min(window.innerWidth - 130, x))}px`;
-                bubble.style.top = `${Math.max(85, Math.min(window.innerHeight - 170, y))}px`;
+                bubble.style.left = `${Math.max(marginX, Math.min(window.innerWidth - marginX, x))}px`;
+                bubble.style.top = `${Math.max(95, Math.min(maxBottom, y))}px`;
             } else {
                 bubble.style.display = 'none';
             }
