@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Yasmin | 3D Interactive Marketing & Brand Growth Portfolio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,12 +13,16 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        html, body {
             font-family: 'Inter', sans-serif;
             margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
             overflow: hidden;
-            background-color: #e0f2fe;
+            background-color: #fef3c7;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
         h1, h2, h3, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -27,46 +31,55 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             z-index: 1;
+            touch-action: none;
         }
         /* Smooth Glassmorphism UI */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 20px 40px -15px rgba(14, 116, 144, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 40px -15px rgba(14, 116, 144, 0.2);
         }
         /* Custom Scrollbar for Panel */
         .custom-scroll::-webkit-scrollbar {
-            width: 5px;
+            width: 4px;
         }
         .custom-scroll::-webkit-scrollbar-track {
             background: transparent;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(14, 165, 233, 0.3);
+            background: rgba(14, 165, 233, 0.35);
             border-radius: 10px;
+        }
+        /* Hide horizontal scrollbar on nav pills while keeping scrollability */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
         /* Animated Bouncing Arrow Pointer */
         @keyframes bounceArrow {
             0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(6px); }
+            50% { transform: translateX(5px); }
         }
         .animate-bounce-x {
             animation: bounceArrow 1.2s infinite ease-in-out;
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
+            50% { transform: translateY(-4px); }
         }
         .animate-float {
             animation: floatSlow 2.6s infinite ease-in-out;
         }
         @keyframes pulseRing {
             0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.55); }
-            70% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
             100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
         }
         .pulse-btn {
@@ -90,7 +103,7 @@
         .parchment-scroll {
             background: linear-gradient(180deg, #fffdf7 0%, #fef6e4 100%);
             border: 3px solid #8c6239;
-            box-shadow: 0 22px 45px -10px rgba(67, 36, 15, 0.45), inset 0 0 24px rgba(217, 167, 106, 0.28);
+            box-shadow: 0 18px 38px -10px rgba(67, 36, 15, 0.42), inset 0 0 20px rgba(217, 167, 106, 0.25);
         }
     </style>
 </head>
@@ -99,10 +112,10 @@
     <!-- 3D World Canvas Container (Active when Yasmin steps outside into the town) -->
     <div id="canvas-container"></div>
 
-    <!-- COZY ILLUSTRATED BEDROOM INTRO SCENE (Matches Reference Image for Steps 1, 2, 3) -->
-    <div id="cozy-room-scene" class="fixed inset-0 z-10 overflow-hidden transition-all duration-700 ease-in-out">
+    <!-- COZY ILLUSTRATED BEDROOM INTRO SCENE (Responsive for Mobile & Desktop, Steps 1, 2, 3) -->
+    <div id="cozy-room-scene" class="fixed inset-0 z-10 overflow-hidden transition-all duration-700 ease-in-out flex flex-col justify-between">
         <!-- Warm Illustrated Cozy Bedroom Background SVG -->
-        <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <svg class="fixed inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#8b5e66"/>
@@ -155,7 +168,7 @@
                 <circle class="fairy-bulb" cx="1320" cy="74" r="9" style="animation-delay:1.2s"/>
             </g>
 
-            <!-- Framed Wall Art ("Welcome" & World Map like the image) -->
+            <!-- Framed Wall Art ("Welcome" & World Map) -->
             <g transform="translate(260, 120)">
                 <rect width="110" height="90" rx="8" fill="#fef3c7" stroke="#7c4a2d" stroke-width="5"/>
                 <text x="55" y="54" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="20" fill="#9a3412">Welcome</text>
@@ -193,7 +206,6 @@
                 <rect width="230" height="270" rx="6" fill="#7c4728" stroke="#4a2815" stroke-width="4"/>
                 <rect x="14" y="16" width="202" height="110" fill="#59311a"/>
                 <rect x="14" y="142" width="202" height="110" fill="#59311a"/>
-                <!-- Books -->
                 <rect x="26" y="42" width="20" height="84" fill="#e11d48"/>
                 <rect x="50" y="50" width="18" height="76" fill="#0284c7"/>
                 <rect x="72" y="38" width="22" height="88" fill="#d97706"/>
@@ -201,7 +213,6 @@
                 <rect x="30" y="168" width="22" height="84" fill="#6366f1"/>
                 <rect x="56" y="175" width="18" height="77" fill="#f59e0b"/>
                 <rect x="78" y="164" width="20" height="88" fill="#10b981"/>
-                <!-- Plant Pots on top of Bookcase -->
                 <rect x="30" y="-32" width="44" height="32" rx="4" fill="#d97706"/>
                 <ellipse cx="52" cy="-42" rx="28" ry="20" fill="#16a34a"/>
                 <rect x="145" y="-55" width="54" height="55" rx="6" fill="#fef3c7" stroke="#7c4a2d" stroke-width="4"/>
@@ -214,7 +225,6 @@
                 <rect x="0" y="35" width="110" height="145" rx="6" fill="#7c4728" stroke="#4a2815" stroke-width="4"/>
                 <rect x="12" y="50" width="86" height="45" rx="4" fill="#9a5b36"/>
                 <circle cx="55" cy="72" r="5" fill="#fde047"/>
-                <!-- Lamp -->
                 <rect x="44" y="12" width="22" height="23" rx="6" fill="#d97706"/>
                 <path d="M 24 14 L 86 14 L 74 -34 L 36 -34 Z" fill="#fef08a" stroke="#d97706" stroke-width="3"/>
             </g>
@@ -228,137 +238,152 @@
             </g>
         </svg>
 
-        <!-- YASMIN CARTOON CHARACTER STANDING IN HER ROOM (Long Dark Hair & Mustard Sweater) -->
-        <div id="room-yasmin-wrapper" class="fixed right-2 sm:right-6 md:right-12 lg:right-20 bottom-16 sm:bottom-14 w-[210px] sm:w-[260px] md:w-[295px] pointer-events-none flex items-end justify-center z-10">
-            <svg class="yasmin-character-bob w-full h-auto drop-shadow-2xl" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#27202c"/>
-                        <stop offset="50%" stop-color="#17121b"/>
-                        <stop offset="100%" stop-color="#0d0a10"/>
-                    </linearGradient>
-                    <linearGradient id="sweaterGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#eab308"/>
-                        <stop offset="100%" stop-color="#ca8a04"/>
-                    </linearGradient>
-                    <linearGradient id="jeansGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1e3a8a"/>
-                        <stop offset="100%" stop-color="#172554"/>
-                    </linearGradient>
-                    <linearGradient id="faceSkin" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#ffedd5"/>
-                        <stop offset="100%" stop-color="#fed7aa"/>
-                    </linearGradient>
-                </defs>
+        <!-- RESPONSIVE COZY ROOM LAYOUT (No overlap on Mobile or Desktop!) -->
+        <div class="relative z-10 w-full h-full flex flex-col sm:flex-row items-center sm:items-stretch justify-between pt-20 sm:pt-24 pb-24 sm:pb-24 px-3 sm:px-8 md:px-14 gap-2 sm:gap-6 pointer-events-none">
 
-                <!-- Soft Floor Shadow -->
-                <ellipse cx="160" cy="458" rx="68" ry="12" fill="#4a2815" opacity="0.35"/>
-
-                <!-- Flowing Long Dark Hair Behind Shoulders -->
-                <path d="M 96 120 C 78 175 82 245 104 285 C 122 308 198 308 216 285 C 238 245 242 175 224 120 C 212 68 108 68 96 120 Z" fill="url(#hairGrad)"/>
-
-                <!-- Navy Trousers -->
-                <path d="M 124 292 L 154 292 L 148 436 L 122 436 Z" fill="url(#jeansGrad)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M 166 292 L 196 292 L 198 436 L 172 436 Z" fill="url(#jeansGrad)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
-
-                <!-- Cozy Cream Flats -->
-                <path d="M 116 436 L 150 436 L 152 452 L 110 452 Q 110 440 116 436 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
-                <path d="M 170 436 L 204 436 Q 210 440 210 452 L 168 452 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
-
-                <!-- Warm Mustard Knit Sweater -->
-                <path d="M 114 196 Q 160 184 206 196 L 212 296 L 108 296 Z" fill="url(#sweaterGrad)" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M 111 226 L 209 226" stroke="#fef08a" stroke-width="4" opacity="0.7"/>
-                <path d="M 110 242 L 210 242" stroke="#a16207" stroke-width="3" opacity="0.6"/>
-                <path d="M 136 192 Q 160 210 184 192" fill="none" stroke="#854d0e" stroke-width="3.5" stroke-linecap="round"/>
-
-                <!-- Left Arm Gesturing Toward Parchment Scroll -->
-                <path d="M 116 204 Q 78 232 62 212" fill="none" stroke="url(#sweaterGrad)" stroke-width="22" stroke-linecap="round"/>
-                <circle cx="58" cy="208" r="10" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="1.8"/>
-
-                <!-- Right Arm Relaxed -->
-                <path d="M 204 204 Q 224 246 208 282" fill="none" stroke="url(#sweaterGrad)" stroke-width="22" stroke-linecap="round"/>
-                <circle cx="206" cy="286" r="10" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="1.8"/>
-
-                <!-- Neck -->
-                <rect x="148" y="168" width="24" height="26" rx="10" fill="url(#faceSkin)"/>
-
-                <!-- Cute Chibi Face -->
-                <path d="M 116 122 C 116 84 204 84 204 122 C 204 160 184 178 160 178 C 136 178 116 160 116 122 Z" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="2"/>
-
-                <!-- Soft Front Hair Bangs & Golden Hair Clip -->
-                <path d="M 112 124 C 112 72 208 72 208 124 C 196 102 178 96 160 104 C 142 96 124 102 112 124 Z" fill="url(#hairGrad)"/>
-                <rect x="184" y="96" width="16" height="5" rx="2.5" transform="rotate(22 184 96)" fill="#fbbf24"/>
-
-                <!-- Soft Eyebrows -->
-                <path d="M 132 118 Q 142 112 151 117" fill="none" stroke="#27202c" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M 169 117 Q 178 112 188 118" fill="none" stroke="#27202c" stroke-width="2.6" stroke-linecap="round"/>
-
-                <!-- Big Sparkling Cute Eyes & Eyelashes -->
-                <ellipse cx="142" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
-                <circle cx="144.5" cy="128" r="2.8" fill="#ffffff"/>
-                <circle cx="139.5" cy="134" r="1.3" fill="#ffffff"/>
-                <path d="M 133 126 L 136 128" stroke="#1e1522" stroke-width="2" stroke-linecap="round"/>
-
-                <ellipse cx="178" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
-                <circle cx="180.5" cy="128" r="2.8" fill="#ffffff"/>
-                <circle cx="175.5" cy="134" r="1.3" fill="#ffffff"/>
-                <path d="M 187 126 L 184 128" stroke="#1e1522" stroke-width="2" stroke-linecap="round"/>
-
-                <!-- Rosy Cheeks & Sweet Smile -->
-                <ellipse cx="131" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
-                <ellipse cx="189" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
-                <path d="M 150 151 Q 160 162 170 151" fill="none" stroke="#be123c" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <!-- DECORATIVE PARCHMENT SCROLL ON THE LEFT (Holds About, Education & Skills!) -->
-        <div class="fixed left-4 right-4 sm:left-8 md:left-14 sm:right-auto top-24 bottom-24 sm:w-[410px] md:w-[450px] flex flex-col justify-center pointer-events-auto">
-            <div class="parchment-scroll rounded-3xl p-5 sm:p-7 relative max-h-full flex flex-col justify-between">
-                <!-- Decorative Top & Bottom Scroll Rollers -->
-                <div class="flex items-center justify-between border-b-2 border-amber-800/25 pb-2.5 mb-3">
-                    <div class="flex items-center gap-1.5 text-amber-600 text-xs">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-leaf text-emerald-600"></i>
-                        <span id="scroll-step-tag" class="font-heading font-extrabold uppercase tracking-wider text-amber-900 ml-1">Step 1 of 3 • Welcome</span>
+            <!-- MOBILE TOP ROW: Yasmin Character + Speech Pill Side-by-Side (Visible < 640px so she never covers the parchment scroll!) -->
+            <div class="flex sm:hidden items-center justify-between w-full gap-2 shrink-0 px-1">
+                <div class="bg-white/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl px-3 py-2 shadow-lg flex-1">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                        <span id="mobile-room-emoji" class="text-sm">👋</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700">Yasmin</span>
                     </div>
-                    <i class="fa-solid fa-pen-nib text-amber-800/60 text-xs"></i>
+                    <p id="mobile-room-speech" class="text-xs font-bold text-slate-800 leading-snug">
+                        Hi! I'm Yasmin, welcome to my home!
+                    </p>
                 </div>
+                <div class="w-20 h-24 shrink-0 flex items-end justify-center">
+                    <svg class="yasmin-character-bob w-full h-full drop-shadow-xl" viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 96 120 C 78 175 82 245 104 285 C 122 308 198 308 216 285 C 238 245 242 175 224 120 C 212 68 108 68 96 120 Z" fill="#17121b"/>
+                        <path d="M 114 196 Q 160 184 206 196 L 214 340 L 106 340 Z" fill="#eab308" stroke="#854d0e" stroke-width="3"/>
+                        <rect x="148" y="168" width="24" height="26" rx="10" fill="#fed7aa"/>
+                        <path d="M 116 122 C 116 84 204 84 204 122 C 204 160 184 178 160 178 C 136 178 116 160 116 122 Z" fill="#fed7aa" stroke="#c2855c" stroke-width="2"/>
+                        <path d="M 112 124 C 112 72 208 72 208 124 C 196 102 178 96 160 104 C 142 96 124 102 112 124 Z" fill="#17121b"/>
+                        <rect x="184" y="96" width="16" height="5" rx="2.5" transform="rotate(22 184 96)" fill="#fbbf24"/>
+                        <ellipse cx="142" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
+                        <circle cx="144.5" cy="128" r="2.8" fill="#ffffff"/>
+                        <ellipse cx="178" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
+                        <circle cx="180.5" cy="128" r="2.8" fill="#ffffff"/>
+                        <ellipse cx="131" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                        <ellipse cx="189" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                        <path d="M 150 151 Q 160 162 170 151" fill="none" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
 
-                <!-- Dynamic Scroll Content (About Me -> Education -> Skills) -->
-                <div id="scroll-card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3.5 my-auto">
-                    <!-- Populated dynamically by renderStationUI() -->
-                </div>
+            <!-- DECORATIVE PARCHMENT SCROLL (Left on Desktop, Center Fill on Mobile) -->
+            <div class="w-full sm:w-[410px] md:w-[450px] flex-1 sm:flex-initial flex flex-col justify-center min-h-0 pointer-events-auto">
+                <div class="parchment-scroll rounded-3xl p-4 sm:p-7 relative max-h-full flex flex-col justify-between">
+                    <div class="flex items-center justify-between border-b-2 border-amber-800/25 pb-2 mb-2.5 shrink-0">
+                        <div class="flex items-center gap-1.5 text-amber-600 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-leaf text-emerald-600"></i>
+                            <span id="scroll-step-tag" class="font-heading font-extrabold uppercase tracking-wider text-amber-900 ml-1">Step 1 of 3 • Welcome</span>
+                        </div>
+                        <i class="fa-solid fa-pen-nib text-amber-800/60 text-xs"></i>
+                    </div>
 
-                <div class="border-t-2 border-amber-800/20 pt-2.5 mt-3 flex items-center justify-between text-[11px] font-bold text-amber-900/75">
-                    <span><i class="fa-solid fa-house-chimney text-amber-700 mr-1"></i> Yasmin's Cozy Room</span>
-                    <span id="scroll-next-hint" class="text-sky-700">Click Next below →</span>
+                    <!-- Dynamic Scroll Content (About Me -> Education -> Skills) -->
+                    <div id="scroll-card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3 my-auto flex-1">
+                        <!-- Populated dynamically by renderStationUI() -->
+                    </div>
+
+                    <div class="border-t-2 border-amber-800/20 pt-2 mt-2.5 flex items-center justify-between text-[11px] font-bold text-amber-900/75 shrink-0">
+                        <span><i class="fa-solid fa-house-chimney text-amber-700 mr-1"></i> Yasmin's Cozy Room</span>
+                        <span id="scroll-next-hint" class="text-sky-700">Click Next below →</span>
+                    </div>
                 </div>
+            </div>
+
+            <!-- DESKTOP YASMIN CARTOON CHARACTER STANDING IN HER ROOM (Hidden on mobile to prevent text overlap) -->
+            <div id="room-yasmin-wrapper" class="hidden sm:flex fixed right-4 md:right-12 lg:right-20 bottom-14 w-[240px] md:w-[295px] pointer-events-none items-end justify-center z-10">
+                <svg class="yasmin-character-bob w-full h-auto drop-shadow-2xl" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#27202c"/>
+                            <stop offset="50%" stop-color="#17121b"/>
+                            <stop offset="100%" stop-color="#0d0a10"/>
+                        </linearGradient>
+                        <linearGradient id="sweaterGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#ca8a04"/>
+                        </linearGradient>
+                        <linearGradient id="jeansGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e3a8a"/>
+                            <stop offset="100%" stop-color="#172554"/>
+                        </linearGradient>
+                        <linearGradient id="faceSkin" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffedd5"/>
+                            <stop offset="100%" stop-color="#fed7aa"/>
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="160" cy="458" rx="68" ry="12" fill="#4a2815" opacity="0.35"/>
+                    <path d="M 96 120 C 78 175 82 245 104 285 C 122 308 198 308 216 285 C 238 245 242 175 224 120 C 212 68 108 68 96 120 Z" fill="url(#hairGrad)"/>
+                    <path d="M 124 292 L 154 292 L 148 436 L 122 436 Z" fill="url(#jeansGrad)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 166 292 L 196 292 L 198 436 L 172 436 Z" fill="url(#jeansGrad)" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 116 436 L 150 436 L 152 452 L 110 452 Q 110 440 116 436 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
+                    <path d="M 170 436 L 204 436 Q 210 440 210 452 L 168 452 Z" fill="#fffbeb" stroke="#78350f" stroke-width="2"/>
+                    <path d="M 114 196 Q 160 184 206 196 L 212 296 L 108 296 Z" fill="url(#sweaterGrad)" stroke="#854d0e" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 111 226 L 209 226" stroke="#fef08a" stroke-width="4" opacity="0.7"/>
+                    <path d="M 110 242 L 210 242" stroke="#a16207" stroke-width="3" opacity="0.6"/>
+                    <path d="M 136 192 Q 160 210 184 192" fill="none" stroke="#854d0e" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M 116 204 Q 78 232 62 212" fill="none" stroke="url(#sweaterGrad)" stroke-width="22" stroke-linecap="round"/>
+                    <circle cx="58" cy="208" r="10" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="1.8"/>
+                    <path d="M 204 204 Q 224 246 208 282" fill="none" stroke="url(#sweaterGrad)" stroke-width="22" stroke-linecap="round"/>
+                    <circle cx="206" cy="286" r="10" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="1.8"/>
+                    <rect x="148" y="168" width="24" height="26" rx="10" fill="url(#faceSkin)"/>
+                    <path d="M 116 122 C 116 84 204 84 204 122 C 204 160 184 178 160 178 C 136 178 116 160 116 122 Z" fill="url(#faceSkin)" stroke="#c2855c" stroke-width="2"/>
+                    <path d="M 112 124 C 112 72 208 72 208 124 C 196 102 178 96 160 104 C 142 96 124 102 112 124 Z" fill="url(#hairGrad)"/>
+                    <rect x="184" y="96" width="16" height="5" rx="2.5" transform="rotate(22 184 96)" fill="#fbbf24"/>
+                    <path d="M 132 118 Q 142 112 151 117" fill="none" stroke="#27202c" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M 169 117 Q 178 112 188 118" fill="none" stroke="#27202c" stroke-width="2.6" stroke-linecap="round"/>
+                    <ellipse cx="142" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
+                    <circle cx="144.5" cy="128" r="2.8" fill="#ffffff"/>
+                    <circle cx="139.5" cy="134" r="1.3" fill="#ffffff"/>
+                    <path d="M 133 126 L 136 128" stroke="#1e1522" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="178" cy="131" rx="7.5" ry="8.5" fill="#1e1522"/>
+                    <circle cx="180.5" cy="128" r="2.8" fill="#ffffff"/>
+                    <circle cx="175.5" cy="134" r="1.3" fill="#ffffff"/>
+                    <path d="M 187 126 L 184 128" stroke="#1e1522" stroke-width="2" stroke-linecap="round"/>
+                    <ellipse cx="131" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                    <ellipse cx="189" cy="144" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                    <path d="M 150 151 Q 160 162 170 151" fill="none" stroke="#be123c" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>
             </div>
         </div>
     </div>
 
-    <!-- Top Navigation & Brand Header -->
-    <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-        <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-bold shadow-sm">
-                <i class="fa-solid fa-bullhorn"></i>
+    <!-- Top Navigation & Brand Header (Responsive on Mobile & Desktop) -->
+    <header class="fixed top-0 left-0 right-0 z-20 p-2 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 pointer-events-none">
+        <div class="flex items-center justify-between gap-2 w-full sm:w-auto pointer-events-auto">
+            <div class="glass-panel rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+                    <i class="fa-solid fa-bullhorn text-xs sm:text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-heading font-bold text-xs sm:text-base text-slate-900 leading-tight truncate">Yasmin • Digital Marketing</h1>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Interactive 3D Portfolio Journey</p>
+                </div>
             </div>
-            <div>
-                <h1 class="font-heading font-bold text-sm sm:text-base text-slate-900 leading-tight">Yasmin • Digital Marketing</h1>
-                <p class="text-[11px] text-slate-500 hidden sm:block">Interactive 3D Portfolio Journey</p>
-            </div>
+
+            <!-- Mobile Full Portfolio Toggle Button -->
+            <button onclick="togglePortfolioMode()" class="sm:hidden bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 text-white rounded-2xl px-3 py-2 text-xs font-extrabold shadow-md flex items-center gap-1.5 shrink-0 border border-white">
+                <i class="view-mode-icon fa-solid fa-layer-group"></i>
+                <span class="view-mode-label">Full Portfolio</span>
+            </button>
         </div>
 
-        <!-- Station Quick Pills & View Mode Switcher -->
-        <div class="flex items-center gap-2 max-w-full pointer-events-auto">
-            <nav id="station-nav" class="glass-panel rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto max-w-[52vw] sm:max-w-none">
+        <!-- Station Quick Pills & Desktop View Mode Switcher -->
+        <div class="flex items-center gap-2 w-full sm:w-auto pointer-events-auto">
+            <nav id="station-nav" class="glass-panel rounded-xl sm:rounded-2xl p-1 sm:p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar w-full sm:w-auto">
                 <!-- Populated dynamically via JS -->
             </nav>
 
-            <!-- Prominent Toggle Between 3D Interactive Story & Full Classic Portfolio -->
-            <button id="view-mode-btn" onclick="togglePortfolioMode()" class="bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-600 hover:to-pink-700 text-white rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 transition shrink-0 border-2 border-white">
-                <i id="view-mode-icon" class="fa-solid fa-layer-group"></i>
-                <span id="view-mode-label">Full Portfolio</span>
+            <!-- Desktop Toggle Between 3D Interactive Story & Full Classic Portfolio -->
+            <button onclick="togglePortfolioMode()" class="hidden sm:flex bg-gradient-to-r from-amber-500 via-rose-500 to-pink-600 hover:from-amber-600 hover:to-pink-700 text-white rounded-2xl px-4 py-2.5 text-sm font-extrabold shadow-lg items-center gap-2 transition shrink-0 border-2 border-white">
+                <i class="view-mode-icon fa-solid fa-layer-group"></i>
+                <span class="view-mode-label">Full Portfolio</span>
             </button>
         </div>
     </header>
@@ -366,7 +391,6 @@
     <!-- FULL CLASSIC PORTFOLIO OVERLAY VIEW (Optional Mode for Direct Reading of All Sections & Projects) -->
     <main id="full-portfolio-view" class="fixed inset-0 z-30 hidden overflow-y-auto bg-gradient-to-br from-amber-50 via-rose-50/60 to-sky-50 pt-24 pb-16 px-4 sm:px-8">
         <div class="max-w-5xl mx-auto space-y-8">
-            <!-- Top Return Banner -->
             <div class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border border-amber-200">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg">
@@ -382,63 +406,69 @@
                     <span>Enter 3D Interactive Story</span>
                 </button>
             </div>
-
-            <!-- Dynamic Full Portfolio Content Container -->
             <div id="full-portfolio-content" class="space-y-8"></div>
         </div>
     </main>
 
     <!-- Live 3D Speech Bubble Above Yasmin -->
-    <div id="yasmin-speech-bubble" class="fixed z-20 pointer-events-none transition-all duration-300 ease-out transform -translate-x-1/2 -translate-y-full" style="left: 50%; top: 38%;">
-        <div class="animate-float bg-white/95 backdrop-blur-md border-2 border-sky-300 text-slate-800 px-3.5 py-2 rounded-2xl shadow-lg max-w-[240px] text-center">
-            <div class="flex items-center justify-center gap-1.5 mb-0.5">
-                <span id="speech-emoji" class="text-sm">👋</span>
+    <div id="yasmin-speech-bubble" class="fixed z-20 pointer-events-none transition-all duration-150 ease-out transform -translate-x-1/2 -translate-y-full" style="left: 50%; top: 32%;">
+        <div class="animate-float bg-white/95 backdrop-blur-md border-2 border-sky-300 text-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl shadow-lg max-w-[205px] sm:max-w-[240px] text-center">
+            <div class="flex items-center justify-center gap-1 mb-0.5">
+                <span id="speech-emoji" class="text-xs sm:text-sm">👋</span>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600">Yasmin</span>
             </div>
-            <p id="speech-text" class="text-xs font-semibold text-slate-700 leading-snug">
+            <p id="speech-text" class="text-[11px] sm:text-xs font-semibold text-slate-700 leading-snug">
                 Good morning! I'm Yasmin, welcome to my home!
             </p>
         </div>
-        <!-- Speech Bubble Triangle Pointer -->
-        <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-sky-300 transform rotate-45 mx-auto -mt-1.5"></div>
+        <div class="w-2.5 h-2.5 bg-white border-r-2 border-b-2 border-sky-300 transform rotate-45 mx-auto -mt-1.5"></div>
     </div>
 
-    <!-- Main Story & Portfolio Card (Used when Outside in the 3D Town for Clients 1-3 & Final Stop) -->
-    <aside id="info-card" class="fixed z-20 bottom-20 left-3 right-3 sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-5 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden">
+    <!-- Main Story & Portfolio Card (Outdoor 3D Town: Compact Bottom Sheet on Mobile so Yasmin & Bicycle stay 100% visible!) -->
+    <aside id="info-card" class="fixed z-20 bottom-20 left-3 right-3 max-h-[38dvh] sm:max-h-none sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-4 sm:p-6 hidden flex-col justify-between transition-all duration-300 pointer-events-auto overflow-hidden">
+        <!-- Mobile Expand / Collapse Handle Bar -->
+        <div class="flex sm:hidden items-center justify-between pb-2 mb-2 border-b border-slate-200/70 shrink-0">
+            <span id="mobile-card-badge" class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700">Project Details</span>
+            <button onclick="toggleMobileCardExpand()" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-[11px] font-bold flex items-center gap-1">
+                <i id="mobile-expand-icon" class="fa-solid fa-up-right-and-down-left-from-center text-[10px]"></i>
+                <span id="mobile-expand-text">Expand</span>
+            </button>
+        </div>
+
         <!-- Card Content Container -->
-        <div id="card-content" class="overflow-y-auto custom-scroll pr-1 space-y-4">
+        <div id="card-content" class="overflow-y-auto custom-scroll pr-1 space-y-3 sm:space-y-4 flex-1 min-h-0">
             <!-- Dynamically injected station content -->
         </div>
 
         <!-- Card Footer Hint -->
-        <div class="pt-3 mt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500">
+        <div class="pt-2 mt-2 sm:pt-3 sm:mt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] sm:text-xs text-slate-500 shrink-0">
             <span id="station-counter" class="font-semibold text-sky-700">Step 1 of 7</span>
-            <span class="flex items-center gap-1"><i class="fa-solid fa-computer-mouse text-sky-500"></i> Drag to look around</span>
+            <span class="flex items-center gap-1"><i class="fa-solid fa-hand-pointer text-sky-500"></i> Drag 3D view</span>
         </div>
     </aside>
 
     <!-- Bottom Interactive Controls with Visual Arrow Cue -->
-    <footer class="fixed bottom-3 sm:bottom-5 left-0 right-0 z-20 px-4 flex flex-col items-center pointer-events-none">
+    <footer class="fixed bottom-2 sm:bottom-4 left-0 right-0 z-20 px-3 flex flex-col items-center pointer-events-none">
         <!-- Helpful Arrow Prompt pointing to Next Button -->
-        <div id="arrow-cue" class="mb-2 bg-slate-900/90 text-white text-xs font-medium px-3.5 py-1.5 rounded-full shadow-lg flex items-center gap-2 pointer-events-auto transition-opacity duration-300">
+        <div id="arrow-cue" class="mb-1.5 bg-slate-900/90 text-white text-[11px] sm:text-xs font-medium px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 pointer-events-auto transition-opacity duration-300">
             <span id="arrow-cue-text">Click Next to see my Education</span>
             <i class="fa-solid fa-arrow-down text-sky-400 animate-bounce"></i>
         </div>
 
         <!-- Drive / Ride Controls Bar -->
-        <div class="glass-panel rounded-2xl p-2 flex items-center gap-3 pointer-events-auto shadow-xl">
-            <button id="btn-prev" onclick="prevStation()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+        <div class="glass-panel rounded-2xl p-1.5 sm:p-2 flex items-center gap-2 sm:gap-3 pointer-events-auto shadow-xl max-w-full">
+            <button id="btn-prev" onclick="prevStation()" class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shrink-0">
                 <i class="fa-solid fa-chevron-left"></i>
                 <span>Back</span>
             </button>
 
             <!-- Station Progress Dots -->
-            <div class="flex items-center gap-2 px-2" id="progress-dots">
+            <div class="flex items-center gap-1.5 sm:gap-2 px-1" id="progress-dots">
                 <!-- Dots populated by JS -->
             </div>
 
-            <button id="btn-next" onclick="nextStation()" class="pulse-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-sm transition flex items-center gap-2 shadow-md">
-                <span id="btn-next-text">Next: Education</span>
+            <button id="btn-next" onclick="nextStation()" class="pulse-btn px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 sm:gap-2 shadow-md shrink-0">
+                <span id="btn-next-text" class="truncate max-w-[140px] sm:max-w-none">Next: Education</span>
                 <i id="btn-next-icon" class="fa-solid fa-graduation-cap"></i>
                 <i class="fa-solid fa-arrow-right animate-bounce-x"></i>
             </button>
@@ -446,8 +476,8 @@
     </footer>
 
     <!-- Custom Toast / Message Box (Replaces alert()) -->
-    <div id="toast-box" class="fixed top-20 right-5 z-50 hidden transform transition-all duration-300">
-        <div class="glass-panel border-l-4 border-emerald-500 rounded-2xl px-5 py-4 shadow-2xl flex items-center gap-3 max-w-sm">
+    <div id="toast-box" class="fixed top-24 right-4 left-4 sm:left-auto sm:right-5 z-50 hidden transform transition-all duration-300">
+        <div class="glass-panel border-l-4 border-emerald-500 rounded-2xl px-4 py-3.5 shadow-2xl flex items-center gap-3 max-w-sm mx-auto sm:mx-0">
             <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
                 <i class="fa-solid fa-check"></i>
             </div>
@@ -463,17 +493,13 @@
          * ============================================================================
          * YASMIN'S MARKETING PORTFOLIO STATIONS CONFIGURATION
          * ============================================================================
-         * Stations 0, 1, 2: Inside Yasmin's Cozy Home Studio (About -> Education -> Skills & Work Experience)
-         * Station 3: PROJECT 01 — HUSHEN (Green Herbal Skincare & Haircare Store - Website Development)
-         * Station 4: PROJECT 02 — عَلَشَانَك يَا بَلَدِي (Charity & Fundraising Foundation - Content Writing)
-         * Station 5: PROJECT 03 — AMATORY (Bakery & Cafe with Giant Donut Sign - Social Media Marketing & Meta Ads)
-         * Station 6: Scenic Overlook / Final Destination ("Are you ready to start your journey?")
          */
         const HOME_ANGLE = -Math.PI / 2;
         let userCustomPhoto = null;
         let isFullPortfolioMode = false;
+        let isMobileCardExpanded = false;
 
-        // Crisp Illustrated Portrait SVG Matching Yasmin's Long Dark Hair & Warm Mustard Sweater (Unified with Room & 3D Cyclist!)
+        // Crisp Illustrated Portrait SVG Matching Yasmin's Long Dark Hair & Warm Mustard Sweater
         const YASMIN_PORTRAIT_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
                 <defs>
@@ -491,19 +517,13 @@
                     </linearGradient>
                 </defs>
                 <rect width="240" height="240" fill="url(#bg)"/>
-                <!-- Flowing Long Dark Hair Behind Shoulders -->
                 <path d="M 52 98 C 36 150 42 205 64 240 L 176 240 C 198 205 204 150 188 98 C 176 42 64 42 52 98 Z" fill="url(#hair)"/>
-                <!-- Warm Mustard Knit Sweater -->
                 <path d="M 48 188 Q 120 172 192 188 L 204 240 L 36 240 Z" fill="url(#sweater)" stroke="#854d0e" stroke-width="2.5"/>
                 <path d="M 94 182 Q 120 202 146 182" fill="none" stroke="#854d0e" stroke-width="3.5" stroke-linecap="round"/>
-                <!-- Neck -->
                 <rect x="106" y="152" width="28" height="32" rx="12" fill="#fed7aa"/>
-                <!-- Face -->
                 <path d="M 76 102 C 76 62 164 62 164 102 C 164 142 144 162 120 162 C 96 162 76 142 76 102 Z" fill="#fed7aa" stroke="#c88d65" stroke-width="2"/>
-                <!-- Soft Front Hair Bangs & Golden Hair Clip -->
                 <path d="M 72 104 C 72 50 168 50 168 104 C 156 80 138 74 120 82 C 102 74 84 80 72 104 Z" fill="url(#hair)"/>
                 <rect x="142" y="74" width="18" height="5.5" rx="2.8" transform="rotate(22 142 74)" fill="#fbbf24"/>
-                <!-- Eyes, Brows & Smile -->
                 <path d="M 92 98 Q 103 92 112 97" fill="none" stroke="#27202c" stroke-width="2.8" stroke-linecap="round"/>
                 <path d="M 128 97 Q 137 92 148 98" fill="none" stroke="#27202c" stroke-width="2.8" stroke-linecap="round"/>
                 <ellipse cx="102" cy="110" rx="7" ry="8" fill="#1e1522"/>
@@ -516,36 +536,41 @@
             </svg>
         `);
 
-        function handleProfilePhotoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                userCustomPhoto = e.target.result;
-                renderStationUI();
-                if (isFullPortfolioMode) renderFullPortfolioView();
-                showToast("Profile Photo Updated!", "Your photo is now displayed in your About Me card.");
-            };
-            reader.readAsDataURL(file);
+        function toggleMobileCardExpand() {
+            isMobileCardExpanded = !isMobileCardExpanded;
+            const infoCard = document.getElementById('info-card');
+            const icon = document.getElementById('mobile-expand-icon');
+            const text = document.getElementById('mobile-expand-text');
+            if (isMobileCardExpanded) {
+                infoCard.classList.remove('max-h-[38dvh]');
+                infoCard.classList.add('max-h-[72dvh]');
+                if (icon) icon.className = 'fa-solid fa-compress text-[10px]';
+                if (text) text.textContent = 'Minimize';
+            } else {
+                infoCard.classList.remove('max-h-[72dvh]');
+                infoCard.classList.add('max-h-[38dvh]');
+                if (icon) icon.className = 'fa-solid fa-up-right-and-down-left-from-center text-[10px]';
+                if (text) text.textContent = 'Expand';
+            }
         }
 
         function togglePortfolioMode() {
             isFullPortfolioMode = !isFullPortfolioMode;
             const fullView = document.getElementById('full-portfolio-view');
-            const btnLabel = document.getElementById('view-mode-label');
-            const btnIcon = document.getElementById('view-mode-icon');
+            const labels = document.querySelectorAll('.view-mode-label');
+            const icons = document.querySelectorAll('.view-mode-icon');
             const speechBubble = document.getElementById('yasmin-speech-bubble');
 
             if (isFullPortfolioMode) {
                 renderFullPortfolioView();
                 fullView.classList.remove('hidden');
                 speechBubble.style.display = 'none';
-                btnLabel.textContent = '3D Story Mode';
-                btnIcon.className = 'fa-solid fa-bicycle text-amber-200';
+                labels.forEach(el => el.textContent = '3D Story Mode');
+                icons.forEach(el => el.className = 'view-mode-icon fa-solid fa-bicycle text-amber-200');
             } else {
                 fullView.classList.add('hidden');
-                btnLabel.textContent = 'Full Portfolio';
-                btnIcon.className = 'fa-solid fa-layer-group text-amber-200';
+                labels.forEach(el => el.textContent = 'Full Portfolio');
+                icons.forEach(el => el.className = 'view-mode-icon fa-solid fa-layer-group text-amber-200');
                 renderStationUI();
             }
         }
@@ -564,15 +589,15 @@
                     <div class="lg:col-span-2 glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
                         <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                             <div class="relative shrink-0">
-                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-32 h-32 rounded-3xl object-cover object-top border-2 border-amber-700/30 shadow-lg bg-[#eadbc8]">
+                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl object-cover object-top border-2 border-amber-700/30 shadow-lg bg-[#eadbc8]">
                             </div>
                             <div class="text-center sm:text-left">
                                 <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">ABOUT ME</span>
-                                <h1 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1.5">${aboutSt.title}</h1>
-                                <p class="text-sm font-semibold text-amber-800 mt-0.5">${aboutSt.subtitle}</p>
+                                <h1 class="font-heading font-extrabold text-xl sm:text-3xl text-slate-900 mt-1.5">${aboutSt.title}</h1>
+                                <p class="text-xs sm:text-sm font-semibold text-amber-800 mt-0.5">${aboutSt.subtitle}</p>
                             </div>
                         </div>
-                        <p class="text-sm text-slate-700 leading-relaxed bg-white/80 p-4 rounded-2xl border border-slate-200/80">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/80 p-4 rounded-2xl border border-slate-200/80">
                             ${aboutSt.bio}
                         </p>
                     </div>
@@ -684,7 +709,6 @@
                         <p class="text-sm text-slate-600 mt-1.5">Let's build your next standout website or high-converting digital marketing campaign.</p>
                     </div>
 
-                    <!-- Direct Contact Info Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
                         <a href="tel:01019500188" class="bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-2xl p-3 flex items-center gap-3 transition shadow-2xs">
                             <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
@@ -906,21 +930,21 @@ Vodafone Cash: 01008362551
         let isRiding = false;
         let wheelRotation = 0;
         let houseExitProgress = 0; // 0 = Inside Home Studio, 1 = Outside on the Road
-        let wakeUpProgress = 0; // 0 = Lying in bed, 1 = Standing beside bed talking
-        let roomSpotProgress = 0; // Smoothly moves Yasmin between Rug (0), Desk (0.5), and Vision Board (1.0)
+        let wakeUpProgress = 0;
+        let roomSpotProgress = 0;
 
         // Three.js Core Objects
         let scene, camera, renderer;
-        let worldGroup; // Keeps the town stable while Yasmin rides smoothly along the circular road
+        let worldGroup;
         let cyclistGroup, bicycleMeshGroup, frontWheel, rearWheel, leftPedal, rightPedal;
-        let yasminHead, yasminArmL, yasminArmR, yasminLegL, yasminLegR; // Animated body parts for cycling & talking
-        let yasminBedPos = new THREE.Vector3(); // Exact position on the bed
-        let yasminHomePos = new THREE.Vector3(); // Standing position inside Yasmin's room (About)
-        let yasminDeskPos = new THREE.Vector3(); // Standing near study desk (Education)
-        let yasminBoardPos = new THREE.Vector3(); // Standing near vision board & door (Skills)
-        let townspeople = []; // Animated citizens walking & working around town
-        let floatingCharts = []; // 3D Marketing icons/holograms above buildings
-        let indoorRoomShell = []; // Front wall & ceiling of Yasmin's room (visible indoors, hidden when exiting outside)
+        let yasminHead, yasminArmL, yasminArmR, yasminLegL, yasminLegR;
+        let yasminBedPos = new THREE.Vector3();
+        let yasminHomePos = new THREE.Vector3();
+        let yasminDeskPos = new THREE.Vector3();
+        let yasminBoardPos = new THREE.Vector3();
+        let townspeople = [];
+        let floatingCharts = [];
+        let indoorRoomShell = [];
 
         // Camera Orbit Interaction Variables
         let isDragging = false;
@@ -937,16 +961,13 @@ Vodafone Cash: 01008362551
         function init3D() {
             const container = document.getElementById('canvas-container');
 
-            // 1. Scene & Warm Golden-Pastel Cozy Sky (Matches the warm glow of Yasmin's room!)
             scene = new THREE.Scene();
-            scene.background = new THREE.Color(0xfef3c7); // Warm sunlit golden cream sky
-            scene.fog = new THREE.FogExp2(0xfde68a, 0.0075);
+            scene.background = new THREE.Color(0xfef3c7);
+            scene.fog = new THREE.FogExp2(0xfde68a, 0.007);
 
-            // 2. Camera (Zoomed Out slightly for crystal-clear full-town visibility)
-            camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 200);
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
             updateCameraPosition();
 
-            // 3. Renderer
             renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -954,8 +975,7 @@ Vodafone Cash: 01008362551
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
 
-            // 4. Warm Golden-Hour Cozy Lighting (Echoes the bedside lamp & fairy lights)
-            const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0xfcd34d, 0.95);
+            const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0xfcd34d, 0.98);
             hemiLight.position.set(0, 40, 0);
             scene.add(hemiLight);
 
@@ -973,7 +993,6 @@ Vodafone Cash: 01008362551
             sunLight.shadow.camera.bottom = -d;
             scene.add(sunLight);
 
-            // 5. Rotating World Container
             worldGroup = new THREE.Group();
             scene.add(worldGroup);
 
@@ -982,14 +1001,10 @@ Vodafone Cash: 01008362551
             buildTreesAndDecor();
             buildTownspeople();
             buildFemaleCyclist();
-            if (typeof buildClouds === 'function') {
-                buildClouds();
-            }
+            buildClouds();
 
-            // Initial transform for Home Station (Inside Yasmin's Cozy Bedroom)
             worldGroup.rotation.y = 0;
             updateCyclistTransform(currentBikeAngle);
-
             setupInteractions();
         }
 
@@ -997,14 +1012,12 @@ Vodafone Cash: 01008362551
          * Builds the Island Base, Lush Green Park, Circular Road, and Central Park Plaza
          */
         function buildEnvironment() {
-            // Surrounding Warm Golden-Teal Reflective Lake
             const waterGeo = new THREE.CylinderGeometry(75, 75, 1, 48);
             const waterMat = new THREE.MeshStandardMaterial({ color: 0x99f6e4, roughness: 0.25 });
             const water = new THREE.Mesh(waterGeo, waterMat);
             water.position.y = -1.2;
             scene.add(water);
 
-            // Main Warm Sunlit Meadow Island Base
             const islandGeo = new THREE.CylinderGeometry(28, 26.5, 1.6, 64);
             const islandMat = new THREE.MeshStandardMaterial({ color: 0xa3e635, roughness: 0.85 });
             const island = new THREE.Mesh(islandGeo, islandMat);
@@ -1012,8 +1025,7 @@ Vodafone Cash: 01008362551
             island.receiveShadow = true;
             worldGroup.add(island);
 
-            // Warm Terracotta-Brown Cobble Bike Path (Echoes the wooden floor in Yasmin's room)
-            const roadGeo = new THREE.RingGeometry(ROAD_RADIUS - 1.7, ROAD_RADIUS + 1.7, 64);
+            const roadGeo = new THREE.RingGeometry(ROAD_RADIUS - 1.8, ROAD_RADIUS + 1.8, 64);
             const roadMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.88, side: THREE.DoubleSide });
             const road = new THREE.Mesh(roadGeo, roadMat);
             road.rotation.x = -Math.PI / 2;
@@ -1021,9 +1033,8 @@ Vodafone Cash: 01008362551
             road.receiveShadow = true;
             worldGroup.add(road);
 
-            // Warm Fairy-Light Golden Center Bike Lane Markings
             const dashCount = 48;
-            const dashGeo = new THREE.PlaneGeometry(0.22, 1.1);
+            const dashGeo = new THREE.PlaneGeometry(0.24, 1.1);
             const dashMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide });
             for (let i = 0; i < dashCount; i++) {
                 const a = (i / dashCount) * Math.PI * 2;
@@ -1034,7 +1045,6 @@ Vodafone Cash: 01008362551
                 worldGroup.add(dash);
             }
 
-            // Central Community Park & Warm Cream Plaza
             const plazaGeo = new THREE.CylinderGeometry(6.5, 6.8, 0.25, 32);
             const plazaMat = new THREE.MeshStandardMaterial({ color: 0xfffbeb, roughness: 0.6 });
             const plaza = new THREE.Mesh(plazaGeo, plazaMat);
@@ -1042,7 +1052,6 @@ Vodafone Cash: 01008362551
             plaza.receiveShadow = true;
             worldGroup.add(plaza);
 
-            // Central Decorative Fountain
             const fountainBase = new THREE.Mesh(
                 new THREE.CylinderGeometry(2.3, 2.5, 0.6, 24),
                 new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
@@ -1058,7 +1067,6 @@ Vodafone Cash: 01008362551
             fountainWater.position.y = 0.42;
             worldGroup.add(fountainWater);
 
-            // 3D Rising Marketing Growth Pillars in the Center
             const barColors = [0x0ea5e9, 0x14b8a6, 0xf59e0b, 0xf43f5e];
             for (let i = 0; i < 4; i++) {
                 const h = 1.1 + i * 0.55;
@@ -1073,18 +1081,12 @@ Vodafone Cash: 01008362551
         }
 
         /**
-         * Builds Distinct Buildings for Each Station:
-         * 0: Yasmin's Cozy Open-Interior Home Studio (Bedroom + Study Desk + Vision Board)
-         * 3: CarePlus Healthcare Clinic
-         * 4: Lumina Fashion & E-Commerce Store
-         * 5: Brew & Bloom Artisan Cafe
-         * 6: Scenic Victory Arch ("Are you ready to start your journey?")
+         * Builds Distinct Buildings for Each Station
          */
         function buildStations() {
-            const buildingRadius = ROAD_RADIUS + 4.4;
+            const buildingRadius = ROAD_RADIUS + 4.7;
 
             for (let idx = 0; idx < STATIONS.length; idx++) {
-                // Stations 0, 1, 2 all share Yasmin's Home building!
                 if (idx === 1 || idx === 2) continue;
 
                 const st = STATIONS[idx];
@@ -1092,20 +1094,19 @@ Vodafone Cash: 01008362551
                 const x = Math.cos(st.angle) * buildingRadius;
                 const z = Math.sin(st.angle) * buildingRadius;
                 group.position.set(x, 0, z);
-                // Face toward center road
                 group.lookAt(0, 0, 0);
 
-                // Station Driveway / Welcome Mat connecting building to the road
+                // Welcome mat connecting building to the outer edge of the road (kept clear of bicycle path!)
                 const pad = new THREE.Mesh(
-                    new THREE.BoxGeometry(3.8, 0.1, 3.4),
+                    new THREE.BoxGeometry(3.8, 0.04, 2.5),
                     new THREE.MeshStandardMaterial({ color: 0xf1f5f9 })
                 );
-                pad.position.set(0, 0.05, 2.5);
+                pad.position.set(0, 0.02, 2.1);
                 pad.receiveShadow = true;
                 group.add(pad);
 
                 if (idx === 0) {
-                    // STATION 0: YASMIN'S COZY ENCLOSED BEDROOM & HOME STUDIO
+                    // STATION 0: YASMIN'S COZY BEDROOM & HOME STUDIO
                     indoorRoomShell = [];
 
                     const floor = new THREE.Mesh(
@@ -1116,23 +1117,18 @@ Vodafone Cash: 01008362551
                     floor.receiveShadow = true;
                     group.add(floor);
 
-                    // Back Wall (Warm Pastel Pink)
                     const backWall = new THREE.Mesh(
                         new THREE.BoxGeometry(6.4, 3.4, 0.22),
                         new THREE.MeshStandardMaterial({ color: 0xffe4e6, roughness: 0.6 })
                     );
                     backWall.position.set(0, 1.7, -2.8);
-                    backWall.castShadow = true;
-                    backWall.receiveShadow = true;
                     group.add(backWall);
 
-                    // Left & Right Full-Height Indoor Walls
                     const leftWall = new THREE.Mesh(
                         new THREE.BoxGeometry(0.22, 3.4, 5.8),
                         new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.6 })
                     );
                     leftWall.position.set(-3.1, 1.7, 0);
-                    leftWall.castShadow = true;
                     group.add(leftWall);
 
                     const rightWall = new THREE.Mesh(
@@ -1140,10 +1136,8 @@ Vodafone Cash: 01008362551
                         new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.6 })
                     );
                     rightWall.position.set(3.1, 1.7, 0);
-                    rightWall.castShadow = true;
                     group.add(rightWall);
 
-                    // Front Wall with Doorway (Encloses the room completely when inside, fades away when exiting outside!)
                     const frontWallLeft = new THREE.Mesh(
                         new THREE.BoxGeometry(2.3, 3.4, 0.22),
                         new THREE.MeshStandardMaterial({ color: 0xffe4e6, roughness: 0.6, transparent: true, opacity: 1 })
@@ -1162,180 +1156,20 @@ Vodafone Cash: 01008362551
                     );
                     frontDoor.position.set(0, 1.7, 2.8);
 
-                    // Cozy Room Ceiling with Warm Ceiling Lamp (Hides outside sky while inside room!)
                     const roomCeiling = new THREE.Mesh(
                         new THREE.BoxGeometry(6.5, 0.22, 5.9),
                         new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, transparent: true, opacity: 1 })
                     );
                     roomCeiling.position.set(0, 3.45, 0);
 
-                    const ceilingLamp = new THREE.Mesh(
-                        new THREE.CylinderGeometry(0.45, 0.65, 0.25, 16),
-                        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfde047, emissiveIntensity: 0.8, transparent: true, opacity: 1 })
-                    );
-                    ceilingLamp.position.set(0, 3.22, 0);
+                    group.add(frontWallLeft, frontWallRight, frontDoor, roomCeiling);
+                    indoorRoomShell.push(frontWallLeft, frontWallRight, frontDoor, roomCeiling);
 
-                    group.add(frontWallLeft, frontWallRight, frontDoor, roomCeiling, ceilingLamp);
-                    indoorRoomShell.push(frontWallLeft, frontWallRight, frontDoor, roomCeiling, ceilingLamp);
-
-                    // Warm Indoor Room Point Light so the closed room is brightly lit
-                    const roomLight = new THREE.PointLight(0xfffbeb, 1.1, 10);
-                    roomLight.position.set(0, 2.8, 0.2);
-                    group.add(roomLight);
-
-                    // Sunny Bedroom Window on Back Wall
-                    const windowFrame = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.5, 1.25, 0.28),
-                        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0xbae6fd, emissiveIntensity: 0.45 })
-                    );
-                    windowFrame.position.set(-1.4, 1.85, -2.76);
-                    group.add(windowFrame);
-
-                    // Marketing Campaign Vision Board on Right Side of Back Wall
-                    const visionBoard = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.55, 1.1, 0.28),
-                        new THREE.MeshStandardMaterial({ color: 0xffffff })
-                    );
-                    visionBoard.position.set(1.4, 1.85, -2.76);
-                    group.add(visionBoard);
-
-                    // Colorful Sticky Notes on Vision Board
-                    const noteColors = [0xf43f5e, 0xf59e0b, 0x14b8a6, 0x6366f1];
-                    for (let n = 0; n < 4; n++) {
-                        const note = new THREE.Mesh(
-                            new THREE.BoxGeometry(0.26, 0.26, 0.31),
-                            new THREE.MeshStandardMaterial({ color: noteColors[n] })
-                        );
-                        note.position.set(1.05 + (n % 2) * 0.58, 2.02 - Math.floor(n / 2) * 0.4, -2.74);
-                        group.add(note);
-                    }
-
-                    // Cozy Bed on Left Side of Room
-                    const bedFrame = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.85, 0.42, 2.6),
-                        new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.7 })
-                    );
-                    bedFrame.position.set(-1.95, 0.32, -1.1);
-                    bedFrame.castShadow = true;
-                    group.add(bedFrame);
-
-                    const mattress = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.7, 0.25, 2.45),
-                        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 })
-                    );
-                    mattress.position.set(-1.95, 0.62, -1.1);
-                    group.add(mattress);
-
-                    // Soft Rose Blanket
-                    const blanket = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.74, 0.28, 1.6),
-                        new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.8 })
-                    );
-                    blanket.position.set(-1.95, 0.64, -0.7);
-                    group.add(blanket);
-
-                    // Fluffy Pillow
-                    const pillow = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.15, 0.18, 0.52),
-                        new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.9 })
-                    );
-                    pillow.position.set(-1.95, 0.8, -1.98);
-                    group.add(pillow);
-
-                    // Soft Pastel Round Rug in Center of Bedroom
-                    const rug = new THREE.Mesh(
-                        new THREE.CylinderGeometry(1.35, 1.35, 0.05, 32),
-                        new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.9 })
-                    );
-                    rug.position.set(0.05, 0.26, 0.15);
-                    group.add(rug);
-
-                    // Yasmin's Study & Marketing Desk on Right Side
-                    const desk = new THREE.Mesh(
-                        new THREE.BoxGeometry(1.45, 0.12, 2.0),
-                        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 })
-                    );
-                    desk.position.set(2.15, 0.95, -1.0);
-                    desk.castShadow = true;
-                    group.add(desk);
-
-                    // Desk Legs
-                    const legPositions = [
-                        [1.52, 0.48, -1.9], [2.78, 0.48, -1.9],
-                        [1.52, 0.48, -0.1], [2.78, 0.48, -0.1]
-                    ];
-                    legPositions.forEach(lp => {
-                        const leg = new THREE.Mesh(
-                            new THREE.CylinderGeometry(0.06, 0.06, 0.9),
-                            new THREE.MeshStandardMaterial({ color: 0x78350f })
-                        );
-                        leg.position.set(lp[0], lp[1], lp[2]);
-                        group.add(leg);
-                    });
-
-                    // Ergonomic Desk Chair where Yasmin starts sitting
-                    const chairSeat = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.65, 0.12, 0.65),
-                        new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.6 })
-                    );
-                    chairSeat.position.set(1.25, 0.55, -1.0);
-                    const chairBack = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.12, 0.72, 0.62),
-                        new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.6 })
-                    );
-                    chairBack.position.set(0.95, 0.92, -1.0);
-                    const chairBase = new THREE.Mesh(
-                        new THREE.CylinderGeometry(0.06, 0.25, 0.5, 10),
-                        new THREE.MeshStandardMaterial({ color: 0x334155 })
-                    );
-                    chairBase.position.set(1.25, 0.28, -1.0);
-                    group.add(chairSeat, chairBack, chairBase);
-
-                    // Glowing Laptop on Desk
-                    const laptopBase = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.55, 0.04, 0.42),
-                        new THREE.MeshStandardMaterial({ color: 0x334155 })
-                    );
-                    laptopBase.position.set(2.1, 1.03, -1.0);
-                    const laptopScreen = new THREE.Mesh(
-                        new THREE.BoxGeometry(0.04, 0.38, 0.42),
-                        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.6 })
-                    );
-                    laptopScreen.position.set(2.35, 1.21, -1.0);
-                    laptopScreen.rotation.z = -0.2;
-                    group.add(laptopBase, laptopScreen);
-
-                    // Decorative Indoor Plant in Corner
-                    const pot = new THREE.Mesh(
-                        new THREE.CylinderGeometry(0.24, 0.18, 0.38, 12),
-                        new THREE.MeshStandardMaterial({ color: 0xf97316 })
-                    );
-                    pot.position.set(-2.45, 0.38, 1.65);
-                    const plantLeaf = new THREE.Mesh(
-                        new THREE.DodecahedronGeometry(0.38, 1),
-                        new THREE.MeshStandardMaterial({ color: 0x16a34a })
-                    );
-                    plantLeaf.position.set(-2.45, 0.72, 1.65);
-                    group.add(pot, plantLeaf);
-
-                    // Compute World Positions inside Yasmin's Enclosed Bedroom for Smooth Animation
                     group.updateMatrixWorld(true);
-
-                    // 1) Sitting at Desk Chair Position (Starts here, then stands up!)
-                    const localBed = new THREE.Vector3(1.25, 0.12, -1.0);
-                    yasminBedPos.copy(localBed).applyMatrix4(group.matrixWorld);
-
-                    // 2) Standing Center Rug Facing Indoor Camera (Step 1: About Yasmin)
-                    const localStand = new THREE.Vector3(0.0, 0.28, -0.35);
-                    yasminHomePos.copy(localStand).applyMatrix4(group.matrixWorld);
-
-                    // 3) Standing Near Study Desk Position (Step 2: Education)
-                    const localDesk = new THREE.Vector3(0.85, 0.28, -0.55);
-                    yasminDeskPos.copy(localDesk).applyMatrix4(group.matrixWorld);
-
-                    // 4) Standing Near Vision Board Position (Step 3: Skills & "Let's check on my clients!")
-                    const localBoard = new THREE.Vector3(0.55, 0.28, -0.95);
-                    yasminBoardPos.copy(localBoard).applyMatrix4(group.matrixWorld);
+                    yasminBedPos.copy(new THREE.Vector3(1.25, 0.12, -1.0)).applyMatrix4(group.matrixWorld);
+                    yasminHomePos.copy(new THREE.Vector3(0.0, 0.28, -0.35)).applyMatrix4(group.matrixWorld);
+                    yasminDeskPos.copy(new THREE.Vector3(0.85, 0.28, -0.55)).applyMatrix4(group.matrixWorld);
+                    yasminBoardPos.copy(new THREE.Vector3(0.55, 0.28, -0.95)).applyMatrix4(group.matrixWorld);
 
                 } else if (idx === 3) {
                     // PROJECT 01 — HUSHEN: GREEN HERBAL SKINCARE & HAIRCARE SHOP
@@ -1348,7 +1182,6 @@ Vodafone Cash: 01008362551
                     shop.receiveShadow = true;
                     group.add(shop);
 
-                    // Lush Botanical Forest-Green Roof & Fascia
                     const roof = new THREE.Mesh(
                         new THREE.BoxGeometry(5.3, 0.55, 4.1),
                         new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4 })
@@ -1357,7 +1190,6 @@ Vodafone Cash: 01008362551
                     roof.castShadow = true;
                     group.add(roof);
 
-                    // Striped Green & Cream Herbal Awning
                     const awning = new THREE.Mesh(
                         new THREE.BoxGeometry(4.4, 0.32, 1.15),
                         new THREE.MeshStandardMaterial({ color: 0x16a34a })
@@ -1365,7 +1197,6 @@ Vodafone Cash: 01008362551
                     awning.position.set(0, 2.55, 2.2);
                     group.add(awning);
 
-                    // Shop Display Window Showing Herbal Bottles
                     const glass = new THREE.Mesh(
                         new THREE.BoxGeometry(3.6, 1.7, 0.18),
                         new THREE.MeshStandardMaterial({ color: 0xbbf7d0, emissive: 0x4ade80, emissiveIntensity: 0.25, roughness: 0.15 })
@@ -1373,7 +1204,6 @@ Vodafone Cash: 01008362551
                     glass.position.set(0, 1.15, 1.91);
                     group.add(glass);
 
-                    // 3D Herbal Leaf Emblem on Roof
                     const leafL = new THREE.Mesh(
                         new THREE.SphereGeometry(0.65, 12, 12),
                         new THREE.MeshStandardMaterial({ color: 0x22c55e })
@@ -1391,7 +1221,6 @@ Vodafone Cash: 01008362551
                     leafR.rotation.z = -0.42;
                     group.add(leafL, leafR);
 
-                    // Potted Herbal Planters Flanking the Entrance
                     [-2.1, 2.1].forEach(px => {
                         const pot = new THREE.Mesh(
                             new THREE.CylinderGeometry(0.34, 0.25, 0.55, 12),
@@ -1419,7 +1248,6 @@ Vodafone Cash: 01008362551
                     foundation.receiveShadow = true;
                     group.add(foundation);
 
-                    // Warm Charity Crimson & Golden Ribbon Trim
                     const topTrim = new THREE.Mesh(
                         new THREE.BoxGeometry(5.4, 0.55, 4.0),
                         new THREE.MeshStandardMaterial({ color: 0xbe123c })
@@ -1434,7 +1262,6 @@ Vodafone Cash: 01008362551
                     goldStripe.position.y = 3.2;
                     group.add(goldStripe);
 
-                    // Welcoming Entrance Archway
                     const arch = new THREE.Mesh(
                         new THREE.BoxGeometry(2.2, 2.3, 0.35),
                         new THREE.MeshStandardMaterial({ color: 0xfef3c7 })
@@ -1442,7 +1269,6 @@ Vodafone Cash: 01008362551
                     arch.position.set(0, 1.15, 1.92);
                     group.add(arch);
 
-                    // 3D Charity Heart Emblem on Roof
                     const heartGroup = new THREE.Group();
                     const lobeL = new THREE.Mesh(
                         new THREE.SphereGeometry(0.42, 14, 14),
@@ -1465,7 +1291,6 @@ Vodafone Cash: 01008362551
                     heartGroup.position.set(0, 5.25, 0);
                     group.add(heartGroup);
 
-                    // Ramadan / Charity Aid Boxes Stacked Outside for Distribution ("شنطة الفرحة")
                     const boxColors = [0xd97706, 0xe11d48, 0x0d9488];
                     for (let b = 0; b < 3; b++) {
                         const aidBox = new THREE.Mesh(
@@ -1490,7 +1315,6 @@ Vodafone Cash: 01008362551
                     cafe.receiveShadow = true;
                     group.add(cafe);
 
-                    // Warm Chocolate-Brown & Cream Cafe Canopy
                     const canopy = new THREE.Mesh(
                         new THREE.BoxGeometry(4.9, 0.38, 1.35),
                         new THREE.MeshStandardMaterial({ color: 0x78350f })
@@ -1498,7 +1322,6 @@ Vodafone Cash: 01008362551
                     canopy.position.set(0, 2.55, 2.15);
                     group.add(canopy);
 
-                    // Cozy Warm Cafe Display Window
                     const cafeWindow = new THREE.Mesh(
                         new THREE.BoxGeometry(3.6, 1.65, 0.18),
                         new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.3, roughness: 0.15 })
@@ -1506,7 +1329,6 @@ Vodafone Cash: 01008362551
                     cafeWindow.position.set(0, 1.15, 1.82);
                     group.add(cafeWindow);
 
-                    // GIANT 3D GLAZED DONUT SIGN ON THE ROOF!
                     const donutGroup = new THREE.Group();
                     const donutDough = new THREE.Mesh(
                         new THREE.TorusGeometry(0.88, 0.36, 16, 32),
@@ -1519,7 +1341,6 @@ Vodafone Cash: 01008362551
                     donutIcing.position.z = 0.06;
                     donutGroup.add(donutDough, donutIcing);
 
-                    // Colorful Sprinkles on the Donut Sign
                     const sprinkleColors = [0xfef08a, 0x38bdf8, 0xffffff, 0x4ade80, 0xfbbf24];
                     for (let s = 0; s < 10; s++) {
                         const sa = (s / 10) * Math.PI * 2;
@@ -1532,7 +1353,6 @@ Vodafone Cash: 01008362551
                         donutGroup.add(sprinkle);
                     }
 
-                    // Sign Stand Mounting the Donut on the Roof
                     const signStand = new THREE.Mesh(
                         new THREE.BoxGeometry(1.4, 0.35, 0.45),
                         new THREE.MeshStandardMaterial({ color: 0x451a03 })
@@ -1541,7 +1361,6 @@ Vodafone Cash: 01008362551
                     donutGroup.position.set(0, 4.95, 0);
                     group.add(signStand, donutGroup);
 
-                    // Outdoor Cafe Table & Pastel Chairs
                     const tableTop = new THREE.Mesh(
                         new THREE.CylinderGeometry(0.48, 0.48, 0.08, 16),
                         new THREE.MeshStandardMaterial({ color: 0xffffff })
@@ -1557,7 +1376,7 @@ Vodafone Cash: 01008362551
                     addFloatingDataIcon(group, 6.5, 0xf43f5e);
 
                 } else if (idx === 6) {
-                    // STATION 6: FINAL DESTINATION ARCH ("READY TO START?")
+                    // STATION 6: FINAL DESTINATION ARCH
                     const pillarL = new THREE.Mesh(
                         new THREE.BoxGeometry(0.6, 3.8, 0.6),
                         new THREE.MeshStandardMaterial({ color: 0xf43f5e })
@@ -1587,9 +1406,6 @@ Vodafone Cash: 01008362551
             }
         }
 
-        /**
-         * Helper to add floating rotating marketing/growth gems above buildings
-         */
         function addFloatingDataIcon(parentGroup, heightY, colorHex) {
             const gem = new THREE.Mesh(
                 new THREE.OctahedronGeometry(0.55, 0),
@@ -1605,9 +1421,6 @@ Vodafone Cash: 01008362551
             floatingCharts.push({ mesh: gem, baseY: heightY, phase: Math.random() * Math.PI * 2 });
         }
 
-        /**
-         * Populates the town with lush daytime trees, bushes, and street lamps
-         */
         function buildTreesAndDecor() {
             const treePositions = [
                 [-10, 4], [-11, -5], [-6, -11], [5, -11], [11, -6], [11, 5], [5, 11], [-5, 11],
@@ -1618,7 +1431,6 @@ Vodafone Cash: 01008362551
                 const tree = new THREE.Group();
                 const scale = 0.85 + (i % 3) * 0.22;
 
-                // Trunk
                 const trunk = new THREE.Mesh(
                     new THREE.CylinderGeometry(0.22, 0.32, 1.4, 8),
                     new THREE.MeshStandardMaterial({ color: 0x92400e })
@@ -1627,7 +1439,6 @@ Vodafone Cash: 01008362551
                 trunk.castShadow = true;
                 tree.add(trunk);
 
-                // Layered Stylized Foliage
                 const leavesMat = new THREE.MeshStandardMaterial({
                     color: i % 2 === 0 ? 0x22c55e : 0x16a34a,
                     roughness: 0.8
@@ -1647,9 +1458,6 @@ Vodafone Cash: 01008362551
             });
         }
 
-        /**
-         * Builds Townspeople Walking & Working Around Buildings so the Town Feels Alive!
-         */
         function buildTownspeople() {
             const shirtColors = [0x0ea5e9, 0xf43f5e, 0xf59e0b, 0x8b5cf6, 0x14b8a6, 0xec4899, 0x3b82f6, 0x10b981];
 
@@ -1657,7 +1465,6 @@ Vodafone Cash: 01008362551
                 const person = new THREE.Group();
                 const color = shirtColors[i % shirtColors.length];
 
-                // Torso
                 const torso = new THREE.Mesh(
                     new THREE.CylinderGeometry(0.22, 0.26, 0.75, 10),
                     new THREE.MeshStandardMaterial({ color })
@@ -1665,7 +1472,6 @@ Vodafone Cash: 01008362551
                 torso.position.y = 0.85;
                 torso.castShadow = true;
 
-                // Head
                 const head = new THREE.Mesh(
                     new THREE.SphereGeometry(0.2, 12, 12),
                     new THREE.MeshStandardMaterial({ color: 0xfde68a })
@@ -1673,7 +1479,6 @@ Vodafone Cash: 01008362551
                 head.position.y = 1.42;
                 head.castShadow = true;
 
-                // Legs
                 const legL = new THREE.Mesh(
                     new THREE.CylinderGeometry(0.08, 0.08, 0.5, 8),
                     new THREE.MeshStandardMaterial({ color: 0x1e293b })
@@ -1692,7 +1497,7 @@ Vodafone Cash: 01008362551
                 if (isWorkingNearBuilding) {
                     const st = STATIONS[i + 3];
                     const a = st.angle + 0.14;
-                    const r = ROAD_RADIUS + 3.2;
+                    const r = ROAD_RADIUS + 3.4;
                     person.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
                     person.lookAt(0, 0, 0);
                 } else {
@@ -1716,97 +1521,132 @@ Vodafone Cash: 01008362551
         }
 
         /**
-         * Builds Yasmin (Female Character) & Her Stylish Bicycle
+         * Builds Yasmin (Female Character) & Her Bold, Always-Visible Bicycle Rig
+         * FIX: Bicycle is welded directly inside cyclistGroup with frustumCulled = false & bold geometry
+         * so it NEVER disappears or detaches between Alashanek Ya Balady and Amatory!
          */
         function buildFemaleCyclist() {
             cyclistGroup = new THREE.Group();
 
-            // 1. BICYCLE GROUP (Parked outside on the road while Yasmin is inside her home!)
+            // 1. BICYCLE MESH GROUP (Welded directly inside cyclistGroup!)
             bicycleMeshGroup = new THREE.Group();
-            const frameMat = new THREE.MeshStandardMaterial({ color: 0xe07a5f, roughness: 0.3, metalness: 0.3 });
-            const tireMat = new THREE.MeshStandardMaterial({ color: 0x29150c, roughness: 0.8 });
-            const rimMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, metalness: 0.5 });
+            const frameMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25, metalness: 0.25 }); // Vibrant Coral-Rose Frame
+            const tireMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 });
+            const rimMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.4, roughness: 0.3 });
 
             function createWheel(zPos) {
                 const wGroup = new THREE.Group();
-                const tire = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 10, 24), tireMat);
+                const tire = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.095, 14, 28), tireMat);
                 tire.rotation.y = Math.PI / 2;
                 tire.castShadow = true;
 
-                const rim = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.03, 8, 24), rimMat);
+                const rim = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.045, 10, 28), rimMat);
                 rim.rotation.y = Math.PI / 2;
 
-                const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.72, 0.02), rimMat);
-                const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.02, 0.72), rimMat);
+                const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.16, 12), rimMat);
+                hub.rotation.z = Math.PI / 2;
 
-                wGroup.add(tire, rim, spoke1, spoke2);
-                wGroup.position.set(0, 0.45, zPos);
+                const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.72, 0.04), rimMat);
+                const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.72), rimMat);
+
+                wGroup.add(tire, rim, hub, spoke1, spoke2);
+                wGroup.position.set(0, 0.48, zPos);
                 return wGroup;
             }
 
-            frontWheel = createWheel(0.75);
-            rearWheel = createWheel(-0.75);
+            frontWheel = createWheel(0.76);
+            rearWheel = createWheel(-0.76);
             bicycleMeshGroup.add(frontWheel, rearWheel);
 
-            const mainBar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.15), frameMat);
-            mainBar.position.set(0, 0.75, 0);
-            mainBar.rotation.x = Math.PI / 2.4;
+            // Bold, high-visibility bicycle frame tubes
+            const downTube = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.18, 12), frameMat);
+            downTube.position.set(0, 0.76, 0.02);
+            downTube.rotation.x = Math.PI / 2.4;
 
-            const seatPost = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.75), frameMat);
-            seatPost.position.set(0, 0.85, -0.35);
+            const topTube = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.95, 12), frameMat);
+            topTube.position.set(0, 0.96, 0.04);
+            topTube.rotation.x = Math.PI / 2.15;
+
+            const seatPost = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.78, 12), frameMat);
+            seatPost.position.set(0, 0.86, -0.35);
             seatPost.rotation.x = -0.2;
 
-            const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.85), frameMat);
-            fork.position.set(0, 0.82, 0.58);
+            const rearStay = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.76, 12), frameMat);
+            rearStay.position.set(0, 0.68, -0.56);
+            rearStay.rotation.x = 0.62;
+
+            const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.88, 12), frameMat);
+            fork.position.set(0, 0.84, 0.58);
             fork.rotation.x = -0.28;
 
-            const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.75), rimMat);
-            handleBar.position.set(0, 1.22, 0.48);
+            const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.82, 12), rimMat);
+            handleBar.position.set(0, 1.24, 0.48);
             handleBar.rotation.z = Math.PI / 2;
 
+            // Woven Front Basket with Flowers
             const basket = new THREE.Mesh(
-                new THREE.BoxGeometry(0.38, 0.26, 0.28),
-                new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.8 })
+                new THREE.BoxGeometry(0.42, 0.28, 0.32),
+                new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.75 })
             );
-            basket.position.set(0, 1.05, 0.72);
+            basket.position.set(0, 1.08, 0.74);
+
+            const basketFlower = new THREE.Mesh(
+                new THREE.SphereGeometry(0.12, 10, 10),
+                new THREE.MeshStandardMaterial({ color: 0xf43f5e })
+            );
+            basketFlower.position.set(-0.08, 1.25, 0.74);
+
+            const basketFlower2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.11, 10, 10),
+                new THREE.MeshStandardMaterial({ color: 0xfef08a })
+            );
+            basketFlower2.position.set(0.09, 1.24, 0.74);
 
             const seat = new THREE.Mesh(
-                new THREE.BoxGeometry(0.24, 0.1, 0.34),
+                new THREE.BoxGeometry(0.28, 0.11, 0.36),
                 new THREE.MeshStandardMaterial({ color: 0x334155 })
             );
-            seat.position.set(0, 1.18, -0.42);
+            seat.position.set(0, 1.20, -0.42);
 
             leftPedal = new THREE.Mesh(
-                new THREE.BoxGeometry(0.16, 0.04, 0.12),
+                new THREE.BoxGeometry(0.18, 0.05, 0.14),
                 new THREE.MeshStandardMaterial({ color: 0x0f172a })
             );
-            leftPedal.position.set(-0.18, 0.45, -0.08);
+            leftPedal.position.set(-0.2, 0.48, -0.06);
 
             rightPedal = new THREE.Mesh(
-                new THREE.BoxGeometry(0.16, 0.04, 0.12),
+                new THREE.BoxGeometry(0.18, 0.05, 0.14),
                 new THREE.MeshStandardMaterial({ color: 0x0f172a })
             );
-            rightPedal.position.set(0.18, 0.45, -0.08);
+            rightPedal.position.set(0.2, 0.48, -0.06);
 
-            bicycleMeshGroup.add(mainBar, seatPost, fork, handleBar, basket, seat, leftPedal, rightPedal);
-            worldGroup.add(bicycleMeshGroup);
+            bicycleMeshGroup.add(
+                downTube, topTube, seatPost, rearStay, fork, handleBar,
+                basket, basketFlower, basketFlower2, seat, leftPedal, rightPedal
+            );
 
-            // 2. YASMIN CHARACTER MESH (Unified Long Dark Hair, Mustard Yellow Sweater & Navy Trousers!)
+            // Prevent Three.js frustum culling from ever hiding any bicycle mesh!
+            bicycleMeshGroup.traverse(obj => {
+                obj.frustumCulled = false;
+            });
+
+            cyclistGroup.add(bicycleMeshGroup);
+
+            // 2. YASMIN CHARACTER MESH (Long Dark Hair, Mustard Yellow Sweater & Navy Trousers)
             const skinMat = new THREE.MeshStandardMaterial({ color: 0xfed7aa, roughness: 0.5 });
-            const outfitMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.45 }); // Mustard Yellow Sweater
-            const skirtPantsMat = new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.45 }); // Navy Trousers
-            const hairMat = new THREE.MeshStandardMaterial({ color: 0x17121b, roughness: 0.55 }); // Long Dark Hair
+            const outfitMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.45 });
+            const skirtPantsMat = new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.45 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: 0x17121b, roughness: 0.55 });
 
             const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.68, 12), outfitMat);
-            torso.position.set(0, 1.48, -0.12);
+            torso.position.set(0, 1.50, -0.12);
             torso.rotation.x = 0.08;
             torso.castShadow = true;
 
             yasminHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), skinMat);
-            yasminHead.position.set(0, 2.04, -0.08);
+            yasminHead.position.set(0, 2.06, -0.08);
             yasminHead.castShadow = true;
 
-            // Expressive Eyes & Smile
             const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1e1522 });
             const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), eyeMat);
             eyeL.position.set(-0.075, 0.03, 0.205);
@@ -1820,7 +1660,6 @@ Vodafone Cash: 01008362551
             smile.rotation.x = Math.PI;
             yasminHead.add(eyeL, eyeR, smile);
 
-            // Hair Crown & Flowing Long Hair Down Back
             const hairCrown = new THREE.Mesh(new THREE.SphereGeometry(0.235, 20, 20), hairMat);
             hairCrown.position.set(0, 0.04, -0.035);
             const hairBackFlow = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.25, 0.55, 16), hairMat);
@@ -1833,32 +1672,33 @@ Vodafone Cash: 01008362551
             yasminHead.add(hairCrown, hairBackFlow, hairClip);
 
             yasminArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.65), outfitMat);
-            yasminArmL.position.set(-0.24, 1.48, 0.14);
+            yasminArmL.position.set(-0.24, 1.50, 0.14);
             yasminArmL.rotation.x = -0.85;
             yasminArmL.rotation.z = -0.15;
 
             yasminArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.65), outfitMat);
-            yasminArmR.position.set(0.24, 1.48, 0.14);
+            yasminArmR.position.set(0.24, 1.50, 0.14);
             yasminArmR.rotation.x = -0.85;
             yasminArmR.rotation.z = 0.15;
 
             const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.68), skirtPantsMat);
-            legL.position.set(-0.14, 0.92, -0.12);
+            legL.position.set(-0.14, 0.94, -0.12);
             legL.rotation.x = 0.08;
             yasminLegL = legL;
 
             const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.68), skirtPantsMat);
-            legR.position.set(0.14, 0.92, -0.12);
+            legR.position.set(0.14, 0.94, -0.12);
             legR.rotation.x = 0.08;
             yasminLegR = legR;
 
             cyclistGroup.add(torso, yasminHead, yasminArmL, yasminArmR, legL, legR);
+            cyclistGroup.traverse(obj => {
+                obj.frustumCulled = false;
+            });
+
             worldGroup.add(cyclistGroup);
         }
 
-        /**
-         * Builds Fluffy White Daytime Clouds in the Sky
-         */
         function buildClouds() {
             const cloudMat = new THREE.MeshStandardMaterial({
                 color: 0xfffbeb,
@@ -1887,9 +1727,6 @@ Vodafone Cash: 01008362551
             });
         }
 
-        /**
-         * Sets Up Mouse Drag, Touch Swipe, Wheel Zoom & Window Resize Interactions
-         */
         function setupInteractions() {
             const dom = renderer.domElement;
 
@@ -1918,7 +1755,7 @@ Vodafone Cash: 01008362551
                 }
             }, { passive: true });
 
-            window.addEventListener('touchmove', (e) => {
+            dom.addEventListener('touchmove', (e) => {
                 if (!isDragging || e.touches.length !== 1) return;
                 const dx = e.touches[0].clientX - prevMouse.x;
                 const dy = e.touches[0].clientY - prevMouse.y;
@@ -1942,12 +1779,13 @@ Vodafone Cash: 01008362551
             });
         }
 
-        /**
-         * Navigation Controls Between Stations
-         */
         function goToStation(index) {
             currentStationIndex = (index + STATIONS.length) % STATIONS.length;
             targetBikeAngle = STATIONS[currentStationIndex].angle;
+            // Reset mobile card expansion on station change so user sees Yasmin ride cleanly
+            if (isMobileCardExpanded) {
+                toggleMobileCardExpand();
+            }
             renderStationUI();
         }
 
@@ -1961,9 +1799,6 @@ Vodafone Cash: 01008362551
             }
         }
 
-        /**
-         * Custom Toast Notification Handler (No alert())
-         */
         function showToast(title, msg) {
             const toast = document.getElementById('toast-box');
             document.getElementById('toast-title').textContent = title;
@@ -1974,17 +1809,6 @@ Vodafone Cash: 01008362551
             }, 4000);
         }
 
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            showToast("Campaign Inquiry Received!", "Thank you! Yasmin will get back to you within 24 hours.");
-            e.target.reset();
-        }
-
-        /**
-         * Renders Station UI:
-         * - Stations 0, 1, 2: Cozy Illustrated Bedroom + Left Parchment Scroll
-         * - Stations 3, 4, 5, 6: Outdoor 3D Town & Client Marketing Portfolio Cards
-         */
         function renderStationUI() {
             const st = STATIONS[currentStationIndex];
             const cozyRoom = document.getElementById('cozy-room-scene');
@@ -1995,7 +1819,7 @@ Vodafone Cash: 01008362551
             // Update Top Nav Pills
             const nav = document.getElementById('station-nav');
             nav.innerHTML = STATIONS.map((s, idx) => `
-                <button onclick="goToStation(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                <button onclick="goToStation(${idx})" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap transition shrink-0 ${
                     idx === currentStationIndex
                         ? 'bg-sky-500 text-white shadow-sm'
                         : 'text-slate-600 hover:bg-slate-100'
@@ -2004,11 +1828,17 @@ Vodafone Cash: 01008362551
                 </button>
             `).join('');
 
+            // Scroll active nav pill into view on mobile
+            const activePill = nav.children[currentStationIndex];
+            if (activePill) {
+                activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+
             // Update Progress Dots
             const dots = document.getElementById('progress-dots');
             dots.innerHTML = STATIONS.map((_, idx) => `
-                <button onclick="goToStation(${idx})" aria-label="Step ${idx + 1}" class="h-2.5 rounded-full transition-all ${
-                    idx === currentStationIndex ? 'w-7 bg-sky-500' : 'w-2.5 bg-slate-300 hover:bg-slate-400'
+                <button onclick="goToStation(${idx})" aria-label="Step ${idx + 1}" class="h-2 sm:h-2.5 rounded-full transition-all ${
+                    idx === currentStationIndex ? 'w-5 sm:w-7 bg-sky-500' : 'w-2 sm:w-2.5 bg-slate-300 hover:bg-slate-400'
                 }"></button>
             `).join('');
 
@@ -2024,16 +1854,18 @@ Vodafone Cash: 01008362551
                         ? "Click to return to Yasmin's cozy bedroom"
                         : `Click "${st.btnLabel}" to continue`;
 
-            // Update Speech Bubble Text
+            // Update Speech Bubble Text (Desktop & Mobile Room Header)
             document.getElementById('speech-emoji').textContent = st.speechEmoji;
             document.getElementById('speech-text').textContent = st.speechBubble;
+            const mobileRoomEmoji = document.getElementById('mobile-room-emoji');
+            const mobileRoomSpeech = document.getElementById('mobile-room-speech');
+            if (mobileRoomEmoji) mobileRoomEmoji.textContent = st.speechEmoji;
+            if (mobileRoomSpeech) mobileRoomSpeech.textContent = st.speechBubble;
 
-            // Toggle Between Cozy Illustrated Bedroom (Steps 1-3) & Outdoor 3D City (Steps 4-7)
             if (currentStationIndex <= 2) {
                 cozyRoom.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
                 infoCard.classList.add('hidden');
                 infoCard.classList.remove('flex');
-                infoCard.className = "fixed z-20 bottom-20 left-3 right-3 sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-5 sm:p-6 hidden flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden";
 
                 document.getElementById('scroll-step-tag').textContent = st.badge;
                 document.getElementById('scroll-next-hint').textContent =
@@ -2042,20 +1874,20 @@ Vodafone Cash: 01008362551
                 if (st.homeStep === 'about') {
                     const activePhoto = userCustomPhoto || st.photoUrl;
                     scrollContent.innerHTML = `
-                        <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-3 sm:gap-4">
                             <div class="relative shrink-0">
-                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-28 h-28 rounded-2xl object-cover object-top border-2 border-amber-700/40 shadow-md bg-[#eadbc8]">
+                                <img src="${activePhoto}" onerror="this.onerror=null;this.src=YASMIN_PORTRAIT_SVG;" alt="Yasmin" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl object-cover object-top border-2 border-amber-700/40 shadow-md bg-[#eadbc8]">
                             </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
-                                <h2 class="font-heading font-extrabold text-lg sm:text-xl text-amber-950 mt-1 leading-snug">${st.title}</h2>
-                                <p class="text-xs font-medium text-amber-800/80">${st.subtitle}</p>
+                            <div class="min-w-0">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
+                                <h2 class="font-heading font-extrabold text-base sm:text-xl text-amber-950 mt-1 leading-snug">${st.title}</h2>
+                                <p class="text-[11px] sm:text-xs font-medium text-amber-800/80">${st.subtitle}</p>
                             </div>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/75 p-3.5 rounded-2xl border border-amber-800/15">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-white/75 p-3 sm:p-3.5 rounded-2xl border border-amber-800/15">
                             ${st.bio}
                         </p>
-                        <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
                             <div class="bg-amber-100/75 rounded-xl p-2 border border-amber-800/10">
                                 <div class="font-heading font-extrabold text-xs sm:text-sm text-amber-900">B.Sc.</div>
                                 <div class="text-[10px] font-semibold text-amber-800">Al-Azhar Univ.</div>
@@ -2074,10 +1906,10 @@ Vodafone Cash: 01008362551
                     scrollContent.innerHTML = `
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
-                            <h2 class="font-heading font-extrabold text-xl text-amber-950 mt-1">${st.title}</h2>
+                            <h2 class="font-heading font-extrabold text-lg sm:text-xl text-amber-950 mt-1">${st.title}</h2>
                             <p class="text-xs text-amber-800/80">${st.subtitle}</p>
                         </div>
-                        <div class="bg-white/85 p-4 rounded-2xl border border-amber-800/20 space-y-2 shadow-xs">
+                        <div class="bg-white/85 p-3.5 sm:p-4 rounded-2xl border border-amber-800/20 space-y-2 shadow-xs">
                             <div class="flex items-center gap-2 text-amber-700 font-extrabold text-xs uppercase tracking-wider">
                                 <i class="fa-solid fa-graduation-cap text-sm"></i> Education
                             </div>
@@ -2094,14 +1926,14 @@ Vodafone Cash: 01008362551
                     scrollContent.innerHTML = `
                         <div>
                             <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${st.badgeColor}">${st.badge}</span>
-                            <h2 class="font-heading font-extrabold text-xl text-amber-950 mt-1">${st.title}</h2>
+                            <h2 class="font-heading font-extrabold text-lg sm:text-xl text-amber-950 mt-1">${st.title}</h2>
                             <p class="text-xs text-amber-800/80">${st.subtitle}</p>
                         </div>
                         <div>
                             <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mb-1.5">Core Skills</h4>
                             <div class="flex flex-wrap gap-1.5">
                                 ${skills.map(sk => `
-                                    <span class="px-2.5 py-1 rounded-lg bg-white/85 border border-amber-800/20 text-[11px] font-bold text-slate-800 shadow-2xs">
+                                    <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-white/85 border border-amber-800/20 text-[11px] font-bold text-slate-800 shadow-2xs">
                                         ${sk}
                                     </span>
                                 `).join('')}
@@ -2131,19 +1963,22 @@ Vodafone Cash: 01008362551
                 infoCard.classList.remove('hidden');
                 infoCard.classList.add('flex');
 
+                const mobileBadge = document.getElementById('mobile-card-badge');
+                if (mobileBadge) {
+                    mobileBadge.textContent = st.projectNum || st.navTitle;
+                }
+
                 if (st.isFinal) {
-                    // Expand Final Contact Card to Fill Center Screen Cleanly
-                    infoCard.className = "fixed z-20 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-24 bottom-24 w-auto sm:w-[92vw] max-w-3xl glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden border-2 border-rose-200/80 shadow-2xl";
+                    infoCard.className = "fixed z-20 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 top-24 bottom-24 w-auto sm:w-[92vw] max-w-3xl glass-panel rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden border-2 border-rose-200/80 shadow-2xl";
                     cardContent.innerHTML = `
                         <div class="text-center space-y-2 max-w-2xl mx-auto">
-                            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold ${st.badgeColor}">${st.badge}</span>
-                            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">${st.title}</h2>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold ${st.badgeColor}">${st.badge}</span>
+                            <h2 class="font-heading font-extrabold text-xl sm:text-3xl text-slate-900 leading-tight">${st.title}</h2>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${st.shortDesc}</p>
                         </div>
 
-                        <!-- Direct Contact Details Grid -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto w-full">
-                            <a href="tel:01019500188" class="bg-white/95 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-2xl px-4 py-3 flex items-center justify-between transition shadow-2xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 max-w-2xl mx-auto w-full">
+                            <a href="tel:01019500188" class="bg-white/95 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-2xl px-4 py-2.5 sm:py-3 flex items-center justify-between transition shadow-2xs">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-phone"></i></span>
                                     <div class="min-w-0">
@@ -2153,7 +1988,7 @@ Vodafone Cash: 01008362551
                                 </div>
                             </a>
 
-                            <a href="mailto:yasmin.ibrahem101@gmail.com" class="bg-white/95 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 rounded-2xl px-4 py-3 flex items-center justify-between transition shadow-2xs">
+                            <a href="mailto:yasmin.ibrahem101@gmail.com" class="bg-white/95 hover:bg-rose-50 border border-slate-200 hover:border-rose-300 rounded-2xl px-4 py-2.5 sm:py-3 flex items-center justify-between transition shadow-2xs">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-envelope"></i></span>
                                     <div class="min-w-0">
@@ -2163,25 +1998,25 @@ Vodafone Cash: 01008362551
                                 </div>
                             </a>
 
-                            <a href="https://www.linkedin.com/in/yasmin-ibrahem-ab90b834b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm transition">
+                            <a href="https://www.linkedin.com/in/yasmin-ibrahem-ab90b834b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-700 text-white rounded-2xl py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm transition">
                                 <i class="fa-brands fa-linkedin text-base"></i>
                                 <span>LinkedIn Profile</span>
                             </a>
 
-                            <a href="https://github.com/yasminibrahem101-svg" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm transition">
-                            <i class="fa-brands fa-github text-base"></i>
-                            <span>GitHub Portfolio</span>
-                        </a>
-                    </div>
-                `;
-            } else {
-                    infoCard.className = "fixed z-20 bottom-20 left-3 right-3 sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-500 pointer-events-auto overflow-hidden";
-                    // Rich Project Showcase Card with Uploaded Project Screenshots (Hushen, Alashanek Ya Balady, Amatory)
+                            <a href="https://github.com/yasminibrahem101-svg" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-white rounded-2xl py-2.5 sm:py-3 px-4 flex items-center justify-center gap-2 text-xs sm:text-sm font-bold shadow-sm transition">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>GitHub Portfolio</span>
+                            </a>
+                        </div>
+                    `;
+                } else {
+                    infoCard.className = "fixed z-20 bottom-20 left-3 right-3 max-h-[38dvh] sm:max-h-none sm:left-6 sm:right-auto sm:top-24 sm:bottom-24 sm:w-[400px] md:w-[420px] glass-panel rounded-3xl p-4 sm:p-6 flex flex-col justify-between transition-all duration-300 pointer-events-auto overflow-hidden";
+
                     let projectPreviewBanner = '';
                     if (st.visualTheme === 'hushen') {
                         projectPreviewBanner = `
-                            <div class="rounded-2xl overflow-hidden border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50 p-2.5 shadow-sm space-y-2">
-                                <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/600x320/dcfce7/166534?text=Huashen+Natural+Care'" alt="Hushen Website & Campaign" class="w-full h-36 object-cover rounded-xl border border-emerald-200/80 bg-white">
+                            <div class="rounded-2xl overflow-hidden border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50 p-2 sm:p-2.5 shadow-sm space-y-1.5 sm:space-y-2">
+                                <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/600x320/dcfce7/166534?text=Huashen+Natural+Care'" alt="Hushen Website & Campaign" class="w-full h-28 sm:h-36 object-cover rounded-xl border border-emerald-200/80 bg-white">
                                 <div class="flex items-center justify-between px-1">
                                     <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800">
                                         <i class="fa-solid fa-leaf text-emerald-600"></i> Huashen Natural Care
@@ -2192,8 +2027,8 @@ Vodafone Cash: 01008362551
                         `;
                     } else if (st.visualTheme === 'charity') {
                         projectPreviewBanner = `
-                            <div class="rounded-2xl overflow-hidden border border-rose-200 bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 p-2.5 shadow-sm space-y-2">
-                                <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/600x360/ffe4e6/9f1239?text=%D8%B9%D9%84%D8%B4%D8%A7%D9%86%D9%83+%D9%8A%D8%A7+%D8%A8%D9%84%D8%AF%D9%8A'" alt="Alashanek Ya Balady Campaign" class="w-full h-40 object-cover object-top rounded-xl border border-rose-200/80 bg-white">
+                            <div class="rounded-2xl overflow-hidden border border-rose-200 bg-gradient-to-br from-rose-50 via-amber-50 to-orange-50 p-2 sm:p-2.5 shadow-sm space-y-1.5 sm:space-y-2">
+                                <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/600x360/ffe4e6/9f1239?text=%D8%B9%D9%84%D8%B4%D8%A7%D9%86%D9%83+%D9%8A%D8%A7+%D8%A8%D9%84%D8%AF%D9%8A'" alt="Alashanek Ya Balady Campaign" class="w-full h-32 sm:h-40 object-cover object-top rounded-xl border border-rose-200/80 bg-white">
                                 <div class="flex items-center justify-between px-1">
                                     <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-800">
                                         <i class="fa-solid fa-hand-holding-heart text-rose-600"></i> علشانك يا بلدي • شنطة الفرحة
@@ -2204,10 +2039,10 @@ Vodafone Cash: 01008362551
                         `;
                     } else if (st.visualTheme === 'amatory') {
                         projectPreviewBanner = `
-                            <div class="rounded-2xl overflow-hidden border border-pink-200 bg-gradient-to-br from-pink-50 via-amber-50 to-rose-50 p-2.5 shadow-sm space-y-2">
+                            <div class="rounded-2xl overflow-hidden border border-pink-200 bg-gradient-to-br from-pink-50 via-amber-50 to-rose-50 p-2 sm:p-2.5 shadow-sm space-y-1.5 sm:space-y-2">
                                 <div class="grid grid-cols-2 gap-2">
-                                    <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/fce7f3/9d174d?text=Amatory+Boxes'" alt="Amatory School Boxes" class="w-full h-36 object-cover object-top rounded-xl border border-pink-200/80 bg-white">
-                                    <img src="${st.projectImage2}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/fef3c7/92400e?text=Amatory+Ads'" alt="Amatory Ginger Cookies Ads" class="w-full h-36 object-cover object-center rounded-xl border border-pink-200/80 bg-white">
+                                    <img src="${st.projectImage}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/fce7f3/9d174d?text=Amatory+Boxes'" alt="Amatory School Boxes" class="w-full h-28 sm:h-36 object-cover object-top rounded-xl border border-pink-200/80 bg-white">
+                                    <img src="${st.projectImage2}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/fef3c7/92400e?text=Amatory+Ads'" alt="Amatory Ginger Cookies Ads" class="w-full h-28 sm:h-36 object-cover object-center rounded-xl border border-pink-200/80 bg-white">
                                 </div>
                                 <div class="flex items-center justify-between px-1">
                                     <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-pink-800">
@@ -2272,9 +2107,8 @@ Vodafone Cash: 01008362551
         }
 
         /**
-         * Updates Yasmin's Position & Posture:
-         * - When inside Home Studio (Stations 0, 1, 2): Stands in her cozy bedroom
-         * - When exiting Home (Stations 3+): Smoothly mounts her bicycle and rides visibly along the circular town road!
+         * Updates Yasmin & Her Bicycle Transform:
+         * Since bicycleMeshGroup is a direct child of cyclistGroup, the bicycle NEVER separates or vanishes!
          */
         function updateCyclistTransform(angle) {
             const roadX = Math.cos(angle) * ROAD_RADIUS;
@@ -2282,16 +2116,9 @@ Vodafone Cash: 01008362551
             const tanX = -Math.sin(angle);
             const tanZ = Math.cos(angle);
 
-            const bikeAngle = currentStationIndex <= 2 ? HOME_ANGLE : angle;
-            const bx = Math.cos(bikeAngle) * ROAD_RADIUS;
-            const bz = Math.sin(bikeAngle) * ROAD_RADIUS;
-            bicycleMeshGroup.position.set(bx, 0, bz);
-            const bikeTanX = -Math.sin(bikeAngle);
-            const bikeTanZ = Math.cos(bikeAngle);
-            bicycleMeshGroup.lookAt(bx + bikeTanX, 0, bz + bikeTanZ);
-
-            // Lean bicycle naturally into turns while riding!
-            bicycleMeshGroup.rotation.z = isRiding ? -0.14 : 0;
+            // Keep bicycle visible and firmly positioned at y = 0.04 above the road surface
+            bicycleMeshGroup.visible = true;
+            bicycleMeshGroup.position.set(0, 0.04, 0);
 
             if (houseExitProgress < 0.99) {
                 let indoorPos = new THREE.Vector3();
@@ -2305,42 +2132,30 @@ Vodafone Cash: 01008362551
                     indoorPos.lerpVectors(yasminDeskPos, yasminBoardPos, t);
                 }
 
-                const roadPos = new THREE.Vector3(roadX, 0, roadZ);
+                const roadPos = new THREE.Vector3(roadX, 0.04, roadZ);
                 cyclistGroup.position.lerpVectors(indoorPos, roadPos, houseExitProgress);
-                cyclistGroup.position.y -= (1 - houseExitProgress) * 0.58;
-
-                if (houseExitProgress < 0.1) {
-                    if (wakeUpProgress < 0.35) {
-                        cyclistGroup.lookAt(yasminBedPos.x + 1.5, cyclistGroup.position.y, yasminBedPos.z);
-                    } else {
-                        cyclistGroup.lookAt(0, cyclistGroup.position.y, 0);
-                    }
-                    cyclistGroup.rotation.x = 0;
-                    cyclistGroup.rotation.z = 0;
-                } else {
-                    cyclistGroup.lookAt(roadX + tanX, cyclistGroup.position.y, roadZ + tanZ);
-                    cyclistGroup.rotation.x = 0.08;
-                    cyclistGroup.rotation.z = isRiding ? -0.14 : 0;
-                }
-            } else {
-                cyclistGroup.position.set(roadX, Math.abs(Math.sin(wheelRotation * 2)) * 0.035, roadZ);
                 cyclistGroup.lookAt(roadX + tanX, cyclistGroup.position.y, roadZ + tanZ);
-                cyclistGroup.rotation.x = isRiding ? 0.12 : 0.05;
-                cyclistGroup.rotation.z = isRiding ? -0.14 : 0;
+                cyclistGroup.rotation.x = isRiding ? 0.08 : 0.03;
+                cyclistGroup.rotation.z = isRiding ? -0.1 : 0;
+            } else {
+                const bounceY = 0.04 + Math.abs(Math.sin(wheelRotation * 2)) * 0.03;
+                cyclistGroup.position.set(roadX, bounceY, roadZ);
+                cyclistGroup.lookAt(roadX + tanX, bounceY, roadZ + tanZ);
+                cyclistGroup.rotation.x = isRiding ? 0.09 : 0.03;
+                cyclistGroup.rotation.z = isRiding ? -0.1 : 0;
             }
         }
 
         /**
-         * Dynamic Follow Camera:
-         * - Tracks Yasmin smoothly as she rides around the town
-         * - Frames BOTH Yasmin on her bicycle AND the storefront/building right beside her!
+         * Responsive Dynamic Follow Camera:
+         * - On desktop: offsets slightly right so the left card never blocks Yasmin or her bicycle
+         * - On mobile portrait: shifts target slightly downward so Yasmin & her bike sit squarely in the upper open viewport!
          */
         function updateCameraPosition() {
-            const t = houseExitProgress;
             const bikeAngle = currentStationIndex <= 2 ? HOME_ANGLE : currentBikeAngle;
+            const isMobile = window.innerWidth < 640;
 
-            // Point midway between Yasmin on the road and the storefront beside her so BOTH are clearly visible!
-            const focusRadius = ROAD_RADIUS + 1.8;
+            const focusRadius = ROAD_RADIUS + 1.4;
             const focusX = Math.cos(bikeAngle) * focusRadius;
             const focusZ = Math.sin(bikeAngle) * focusRadius;
 
@@ -2349,93 +2164,84 @@ Vodafone Cash: 01008362551
             const tangentBackX = Math.sin(bikeAngle);
             const tangentBackZ = -Math.cos(bikeAngle);
 
-            // Offset slightly on desktop so the left info card never blocks Yasmin or the shop!
-            const sideShift = window.innerWidth >= 640 ? 2.1 : 0;
+            const sideShift = isMobile ? 0 : 2.1;
             const targetX = focusX + tangentBackX * sideShift;
-            const targetY = 1.65;
+            const targetY = isMobile ? 1.1 : 1.65;
             const targetZ = focusZ + tangentBackZ * sideShift;
 
-            // Camera orbits smoothly behind & slightly inside the road looking toward Yasmin + Storefront
-            const zoomFactor = camDistance / 24;
+            const baseZoom = isMobile ? 26.5 : 24;
+            const zoomFactor = camDistance / baseZoom;
             const camX = targetX - radialOutX * (10.5 * zoomFactor) + tangentBackX * (8.5 * zoomFactor) + Math.sin(camOrbitYaw) * 5;
-            const camY = 5.4 + camOrbitPitch * 7.5;
+            const camY = (isMobile ? 5.8 : 5.4) + camOrbitPitch * 7.5;
             const camZ = targetZ - radialOutZ * (10.5 * zoomFactor) + tangentBackZ * (8.5 * zoomFactor) + Math.cos(camOrbitYaw) * 5;
 
             camera.position.set(camX, camY, camZ);
             camera.lookAt(targetX, targetY, targetZ);
         }
 
-        /**
-         * Updates the 2D screen coordinates of Yasmin's floating 3D speech bubble
-         */
         function updateSpeechBubblePosition() {
             const bubble = document.getElementById('yasmin-speech-bubble');
             if (!bubble) return;
 
-            if (isFullPortfolioMode || STATIONS[currentStationIndex].isFinal) {
+            // Hide floating 3D speech bubble in Full Portfolio mode, Final screen, or Mobile Cozy Room (which uses the top header pill)
+            if (isFullPortfolioMode || STATIONS[currentStationIndex].isFinal || (currentStationIndex <= 2 && window.innerWidth < 640)) {
                 bubble.style.display = 'none';
                 return;
             }
 
-            // When inside the Cozy Illustrated Bedroom (Steps 0, 1, 2), place bubble high above Yasmin's head so her face is 100% clear!
             if (currentStationIndex <= 2) {
                 bubble.style.display = 'block';
-                const isMobile = window.innerWidth < 640;
-                bubble.style.left = isMobile ? '72%' : '76%';
-                bubble.style.top = isMobile ? '22%' : '18%';
+                bubble.style.left = '76%';
+                bubble.style.top = '18%';
                 return;
             }
 
             if (!cyclistGroup || !camera) return;
             const worldPos = new THREE.Vector3();
             cyclistGroup.getWorldPosition(worldPos);
-            worldPos.y += 2.75;
+            worldPos.y += 2.65;
 
             worldPos.project(camera);
             const x = (worldPos.x * 0.5 + 0.5) * window.innerWidth;
             const y = (-worldPos.y * 0.5 + 0.5) * window.innerHeight;
 
+            const maxBottom = window.innerWidth < 640 ? window.innerHeight * 0.52 : window.innerHeight - 170;
+
             if (worldPos.z < 1) {
                 bubble.style.display = 'block';
-                bubble.style.left = `${Math.max(130, Math.min(window.innerWidth - 130, x))}px`;
-                bubble.style.top = `${Math.max(85, Math.min(window.innerHeight - 170, y))}px`;
+                bubble.style.left = `${Math.max(115, Math.min(window.innerWidth - 115, x))}px`;
+                bubble.style.top = `${Math.max(95, Math.min(maxBottom, y))}px`;
             } else {
                 bubble.style.display = 'none';
             }
         }
 
-        /**
-         * Main 60FPS Animation Loop
-         */
         const clock = new THREE.Clock();
         function animate() {
             requestAnimationFrame(animate);
             const dt = Math.min(clock.getDelta(), 0.05);
             const elapsed = clock.getElapsedTime();
 
-            // 1. Smoothly Stand Up from Desk & Move Between Room Spots (About -> Education -> Skills)
             wakeUpProgress = Math.min(1, wakeUpProgress + dt * 1.15);
 
             const targetRoomSpot = currentStationIndex === 0 ? 0 : currentStationIndex === 1 ? 0.5 : 1.0;
             roomSpotProgress += (targetRoomSpot - roomSpotProgress) * Math.min(1, dt * 4.5);
 
-            // 2. Smoothly Step Out of Home onto Bicycle when Leaving Station 2 -> Station 3+
             const targetExit = currentStationIndex <= 2 ? 0 : 1;
-            houseExitProgress += (targetExit - houseExitProgress) * Math.min(1, dt * 3.2);
+            houseExitProgress += (targetExit - houseExitProgress) * Math.min(1, dt * 3.5);
 
-            // Show full enclosed room walls & ceiling when indoors; fade/hide them when stepping outside to the street
-            // 3. Smoothly Ride Bicycle Along the Circular Path & Show Clear Pedaling Motion
+            // Smoothly ride along circular road between all stations (including Alashanek Ya Balady <-> Amatory)
             const angleDiff = targetBikeAngle - currentBikeAngle;
-            if (Math.abs(angleDiff) > 0.002 && houseExitProgress > 0.65) {
+            if (Math.abs(angleDiff) > 0.002 && houseExitProgress > 0.55) {
                 isRiding = true;
                 const step = Math.sign(angleDiff) * Math.min(Math.abs(angleDiff), dt * 1.15);
                 currentBikeAngle += step;
 
-                wheelRotation += dt * 13;
+                wheelRotation += dt * 13 * Math.sign(angleDiff);
                 frontWheel.rotation.x = wheelRotation;
                 rearWheel.rotation.x = wheelRotation;
-                leftPedal.position.y = 0.45 + Math.sin(wheelRotation) * 0.14;
-                rightPedal.position.y = 0.45 - Math.sin(wheelRotation) * 0.14;
+                leftPedal.position.y = 0.48 + Math.sin(wheelRotation) * 0.14;
+                rightPedal.position.y = 0.48 - Math.sin(wheelRotation) * 0.14;
 
                 if (yasminLegL && yasminLegR) {
                     yasminLegL.rotation.x = 0.1 + Math.sin(wheelRotation) * 0.38;
@@ -2449,10 +2255,8 @@ Vodafone Cash: 01008362551
                 }
             }
 
-            // Apply Yasmin's exact position (standing in room or riding her bike along the street)
             updateCyclistTransform(currentBikeAngle);
 
-            // Animate Yasmin's expressive talking gestures & head nod
             if (yasminHead && yasminArmL && yasminArmR) {
                 if (houseExitProgress < 0.3) {
                     yasminHead.rotation.y = Math.sin(elapsed * 2.5) * 0.18;
@@ -2467,10 +2271,8 @@ Vodafone Cash: 01008362551
                 }
             }
 
-            // Keep the town stationary while Yasmin rides smoothly around it!
             worldGroup.rotation.y = 0;
 
-            // 4. Animate Townspeople Walking & Working in the City
             townspeople.forEach(p => {
                 if (p.isWorking) {
                     p.mesh.position.y = Math.abs(Math.sin(elapsed * 3 + p.phase)) * 0.06;
@@ -2488,7 +2290,6 @@ Vodafone Cash: 01008362551
                 }
             });
 
-            // 5. Animate Floating Marketing Holograms Above Buildings
             floatingCharts.forEach(fc => {
                 fc.mesh.rotation.y += dt * 1.5;
                 fc.mesh.position.y = fc.baseY + Math.sin(elapsed * 2.5 + fc.phase) * 0.25;
@@ -2499,7 +2300,6 @@ Vodafone Cash: 01008362551
             renderer.render(scene, camera);
         }
 
-        // Start on Window Load
         window.onload = function() {
             try {
                 init3D();
